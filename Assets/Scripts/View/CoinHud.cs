@@ -102,6 +102,7 @@ namespace ChugHaul.View
                 BuyResult.Ok => "Line bought!",
                 BuyResult.NotEnoughCoins => "Not enough coins",
                 BuyResult.AlreadyActive => "Already active",
+                BuyResult.InDebt => "In debt: no purchases until coins are above zero",
                 _ => result.ToString()
             };
             ShowMessage(msg);

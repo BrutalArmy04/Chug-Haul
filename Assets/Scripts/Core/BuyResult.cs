@@ -6,6 +6,7 @@ namespace ChugHaul.Core
         AlreadyActive,
         NotEnoughCoins,
         LineNotActive,
-        AlreadyHasTrain
+        AlreadyHasTrain,
+        InDebt
     }
 }

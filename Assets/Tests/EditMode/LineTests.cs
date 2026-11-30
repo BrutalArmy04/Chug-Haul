@@ -117,5 +117,51 @@ namespace ChugHaul.Core.Tests
             Assert.Throws<ArgumentException>(() => line.DistanceBetween(a, stranger));
             Assert.Throws<ArgumentException>(() => line.PathBetween(stranger, a));
         }
+
+        [Test]
+        public void WaterFlags_MapToTheirSegments()
+        {
+            var a = N(1, 0, 0);
+            var b = N(2, 5, 0);
+            var c = N(3, 5, 3);
+            var line = new Line(1, new[] { a, b, c }, 10, new[] { false, true });
+
+            Assert.IsFalse(line.Segments[0].CrossesWater);
+            Assert.IsTrue(line.Segments[1].CrossesWater);
+        }
+
+        [Test]
+        public void NoWaterFlags_NoSegmentCrossesWater()
+        {
+            var line = ThreeStopLine(out _, out _, out _);
+
+            foreach (var segment in line.Segments)
+                Assert.IsFalse(segment.CrossesWater);
+        }
+
+        [Test]
+        public void WaterFlags_WrongCount_Throws()
+        {
+            var a = N(1, 0, 0);
+            var b = N(2, 5, 0);
+            var c = N(3, 5, 3);
+
+            Assert.Throws<ArgumentException>(() => new Line(1, new[] { a, b, c }, 10, new[] { true }));
+            Assert.Throws<ArgumentException>(() => new Line(1, new[] { a, b, c }, 10, new[] { true, false, true }));
+        }
+
+        [Test]
+        public void PathBetween_Backwards_KeepsWater()
+        {
+            var a = N(1, 0, 0);
+            var b = N(2, 5, 0);
+            var c = N(3, 5, 3);
+            var line = new Line(1, new[] { a, b, c }, 10, new[] { true, false });
+
+            var path = line.PathBetween(c, a);
+
+            Assert.IsFalse(path[0].CrossesWater);
+            Assert.IsTrue(path[1].CrossesWater);
+        }
     }
 }

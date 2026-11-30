@@ -130,6 +130,8 @@ namespace ChugHaul.View
         void StepMovement(float dt)
         {
             float distance = speed * dt;
+            if (CurrentSegment != null)
+                distance *= economy.Terrain.SpeedFactor(CurrentSegment, CurrentSegment.From, train.TotalMass);
 
             while (next < waypoints.Count)
             {

@@ -23,6 +23,7 @@ namespace ChugHaul.View
         EconomyConfig config; // shared with the panels, which show capacities and prices from it
 
         readonly Dictionary<int, LineView> views = new Dictionary<int, LineView>();
+        readonly Dictionary<Train, GameObject> trainViews = new Dictionary<Train, GameObject>();
         Economy economy; // field so OnDestroy can see it
         System.Action<Line> onLineActivated; // field so we can unsubscribe
 
@@ -49,6 +50,7 @@ namespace ChugHaul.View
             onLineActivated = activatedLine => views[activatedLine.Id].OnActivated();
             economy.LineActivated += onLineActivated;
             economy.TrainBought += SpawnTrain;
+            economy.TrainRepossessed += RemoveTrain;
             economy.TrainDeparted += OnTestDeparted;  // TEMPORARY test
             economy.TrainArrived += OnTestArrived;    // TEMPORARY test
 
@@ -72,6 +74,14 @@ namespace ChugHaul.View
             go.name = $"Train_{train.Line.Id}";
             go.GetComponent<TrainView>().Init(economy, train, endPadding);
             if (go.TryGetComponent(out WagonsView wagons)) wagons.Init(economy, train);
+            trainViews[train] = go;
+        }
+
+        void RemoveTrain(Train train)
+        {
+            if (!trainViews.TryGetValue(train, out GameObject go)) return;
+            trainViews.Remove(train);
+            Destroy(go);
         }
 
         // Clicking a waiting train opens its orders, clicking a city or industry opens its info;
@@ -142,6 +152,7 @@ namespace ChugHaul.View
             {
                 economy.LineActivated -= onLineActivated;
                 economy.TrainBought -= SpawnTrain;
+                economy.TrainRepossessed -= RemoveTrain;
                 economy.TrainDeparted -= OnTestDeparted;  // TEMPORARY test
                 economy.TrainArrived -= OnTestArrived;    // TEMPORARY test
             }

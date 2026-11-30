@@ -14,6 +14,8 @@ namespace ChugHaul.Core
 
         public NodeKind Kind { get; }
 
+        public int Altitude { get; }
+
         /// <summary>The city's factory, or null. A city has 0 or 1.</summary>
         public Factory Factory { get; }
 
@@ -31,13 +33,18 @@ namespace ChugHaul.Core
             IEnumerable<CargoType> produces = null,
             IEnumerable<CargoType> demands = null,
             NodeKind kind = NodeKind.City,
-            Factory factory = null)
+            Factory factory = null,
+            int altitude = 0)
         {
+            if (altitude < 0)
+                throw new ArgumentOutOfRangeException(nameof(altitude));
+
             Id = id;
             Name = name;
             X = x;
             Z = z;
             Kind = kind;
+            Altitude = altitude;
 
             CargoType[] produced = produces == null ? NoCargo : new List<CargoType>(produces).ToArray();
             CargoType[] demanded = demands == null ? NoCargo : new List<CargoType>(demands).ToArray();
