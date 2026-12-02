@@ -42,15 +42,15 @@ Every external asset used in the project, with source, author and license.
 
 | Files / folders in the project | Asset | Source URL | Author | License | Changes made by the team |
 |---|---|---|---|---|---|
-| `Assets/Textures/UI/Cargo` (`coal`) | Coal wagon icon | https://game-icons.net/1x1/delapouite/coal-wagon.html#download | Delapouite | CC BY 3.0 | Used as ore cargo UI icon |
-| `Assets/Textures/UI/Cargo/food.png` | Full pizza icon | https://game-icons.net/1x1/delapouite/full-pizza.html#download | Delapouite | CC BY 3.0 | Used as food UI icon |
-| `Assets/Textures/UI/Cargo` (`food2`) | Noodles icon | https://game-icons.net/1x1/delapouite/noodles.html#download | Delapouite | CC BY 3.0 | Used as secondary food UI icon |
-| `Assets/Textures/UI/Cargo` (`grain`) | Grain icon | https://game-icons.net/1x1/delapouite/grain.html#download | Dialogite | CC BY 3.0 | Used as grain cargo UI icon |
-| `Assets/Textures/UI/Cargo` (`lumber`) | Wood beam icon | https://game-icons.net/1x1/delapouite/wood-beam.html#download | Delapouite | CC BY 3.0 | Used as lumber cargo UI icon |
-| `Assets/Textures/UI/Cargo` (`mail`) | Envelope icon | https://game-icons.net/1x1/lorc/envelope.html#download | Lorc | CC BY 3.0 | Used as mail cargo UI icon |
-| `Assets/Textures/UI/Cargo` (`passengers`) | Tabletop players icon | https://game-icons.net/1x1/delapouite/tabletop-players.html#download | Delapouite | CC BY 3.0 | Used as passengers UI icon |
-| `Assets/Textures/UI/Cargo` (`water tank`) | Water tank icon | https://game-icons.net/1x1/delapouite/water-tank.html#download | Delapouite | CC BY 3.0 | Added as extra water tank UI icon |
-| `Assets/Textures/UI/Cargo` (`wood`) | Wood Pile icon | https://game-icons.net/1x1/delapouite/wood-pile.html#download | Delapouite | CC BY 3.0 | Used as logs cargo UI icon |
+| `Assets/Textures/UI/Cargo` (`coal`) | Coal wagon icon | https://game-icons.net/1x1/delapouite/coal-wagon.html#download | Delapouite | CC BY 3.0 | Added colours and used as ore cargo UI icon |
+| `Assets/Textures/UI/Cargo/food.png` | Full pizza icon | https://game-icons.net/1x1/delapouite/full-pizza.html#download | Delapouite | CC BY 3.0 | Added colours and used as food UI icon |
+| `Assets/Textures/UI/Cargo` (`food2`) | Noodles icon | https://game-icons.net/1x1/delapouite/noodles.html#download | Delapouite | CC BY 3.0 | Added colours and used as secondary food UI icon |
+| `Assets/Textures/UI/Cargo` (`grain`) | Grain icon | https://game-icons.net/1x1/delapouite/grain.html#download | Dialogite | CC BY 3.0 | Added colours and used as grain cargo UI icon |
+| `Assets/Textures/UI/Cargo` (`lumber`) | Wood beam icon | https://game-icons.net/1x1/delapouite/wood-beam.html#download | Delapouite | CC BY 3.0 | Added colours and used as lumber cargo UI icon |
+| `Assets/Textures/UI/Cargo` (`mail`) | Envelope icon | https://game-icons.net/1x1/lorc/envelope.html#download | Lorc | CC BY 3.0 | Added colours and used as mail cargo UI icon |
+| `Assets/Textures/UI/Cargo` (`passengers`) | Tabletop players icon | https://game-icons.net/1x1/delapouite/tabletop-players.html#download | Delapouite | CC BY 3.0 | Added colours and used as passengers UI icon |
+| `Assets/Textures/UI/Cargo` (`water tank`) | Water tank icon | https://game-icons.net/1x1/delapouite/water-tank.html#download | Delapouite | CC BY 3.0 | Added colours and used as extra water tank UI icon |
+| `Assets/Textures/UI/Cargo` (`wood`) | Wood Pile icon | https://game-icons.net/1x1/delapouite/wood-pile.html#download | Delapouite | CC BY 3.0 | Added colours and used as logs cargo UI icon |
 
 ## Map
 
