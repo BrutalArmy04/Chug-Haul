@@ -115,7 +115,7 @@ PrefabInstance:
     - target: {fileID: -2333668015826065791, guid: a7cf587843fe8b84180a05b1cab61ef7, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 1abccd8cf0879284190747e702da1320, type: 2}
+      objectReference: {fileID: 2100000, guid: 3ee3526020f39cc478ebd2d52afd9eca, type: 2}
     - target: {fileID: 919132149155446097, guid: a7cf587843fe8b84180a05b1cab61ef7, type: 3}
       propertyPath: m_Name
       value: TestNature

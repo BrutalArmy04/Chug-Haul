@@ -289,7 +289,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 3
       minMaxState: 0
-      scalar: 0.07
+      scalar: 0.1
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -415,7 +415,7 @@ ParticleSystem:
     serializedVersion: 6
     enabled: 1
     type: 4
-    angle: 25
+    angle: 30
     length: 5
     boxThickness: {x: 0, y: 0, z: 0}
     radiusThickness: 1
@@ -512,7 +512,7 @@ ParticleSystem:
     rateOverTime:
       serializedVersion: 3
       minMaxState: 0
-      scalar: 10
+      scalar: 25
       minScalar: 10
       maxCurve:
         serializedVersion: 2
@@ -2471,6 +2471,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4946755472156751299}
   - component: {fileID: 3341591147301254122}
+  - component: {fileID: 6782484796456178202}
   m_Layer: 0
   m_Name: Industry_CoalMine
   m_TagString: Untagged
@@ -2519,6 +2520,23 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 2.4, y: 1.6, z: 2.4}
   m_Center: {x: 0, y: 0.8, z: 0}
+--- !u!114 &6782484796456178202
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7596009114691099884}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e033ed0fcd8cb2459c6fc9c6c029d0a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IndustryWorkAnimation
+  animators:
+  - {fileID: 8435470675441173861}
+  particles:
+  - {fileID: 2553044299133450726}
+  startWorking: 1
 --- !u!1 &7865369275145778177
 GameObject:
   m_ObjectHideFlags: 0
@@ -2647,7 +2665,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a8c61a13ac9a4534eb2ecc522c1e3950, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.08
+      value: 0.353
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: a8c61a13ac9a4534eb2ecc522c1e3950, type: 3}
       propertyPath: m_LocalPosition.y
@@ -2692,43 +2710,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: a8c61a13ac9a4534eb2ecc522c1e3950, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2998541512790284634}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a8c61a13ac9a4534eb2ecc522c1e3950, type: 3}
 --- !u!4 &121615828974694722 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: a8c61a13ac9a4534eb2ecc522c1e3950, type: 3}
   m_PrefabInstance: {fileID: 448857543509579433}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &791437674453511160 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: a8c61a13ac9a4534eb2ecc522c1e3950, type: 3}
-  m_PrefabInstance: {fileID: 448857543509579433}
-  m_PrefabAsset: {fileID: 0}
---- !u!95 &2998541512790284634
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 791437674453511160}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 8ee84e9859c206d47a05d7833c6f01e8, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1001 &453477793232575153
 PrefabInstance:
   m_ObjectHideFlags: 0

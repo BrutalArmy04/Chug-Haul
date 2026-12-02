@@ -7,10 +7,50 @@ Every external asset used in the project, with source, author and license.
 | Files / folders in the project | Asset | Source URL | Author | License | Changes made by the team |
 |---|---|---|---|---|---|
 | `Assets/Art/Models/Kenney/TrainKit` | Train Kit (100 files) | https://kenney.nl/assets/train-kit | Kenney | CC0 1.0 (public domain) | Scaled, grouped into prefabs |
-| `Assets/Art/Models/Kenney/IndustrialKit` | City Kit (Industrial) (40 files) | https://kenney.nl/assets/city-kit-industrial | Kenney | CC0 1.0 (public domain) | Scaled, arranged into city prefabs |
-| `Assets/Art/Models/Kenney/NatureKit` | Nature Kit (330 files) | https://kenney.nl/assets/nature-kit | Kenney | CC0 1.0 (public domain) | Scaled, grouped into forest prefabs |
+| `Assets/Art/Models/Kenney/IndustrialKit` | City Kit (Industrial) (40 files) | https://kenney.nl/assets/city-kit-industrial | Kenney | CC0 1.0 (public domain) | Scaled, arranged into city prefabs; `chimney-small` used in `Industry_WaterPlant` |
+| `Assets/Art/Models/Kenney/NatureKit` | Nature Kit (330 files) | https://kenney.nl/assets/nature-kit | Kenney | CC0 1.0 (public domain) | Scaled, grouped into forest prefabs; trees used in `Industry_Sawmill` |
 | `Assets/Art/Models/Coin` | "Coin" (FBX/GLTF, 18 Aug 2021) | https://poly.pizza/m/QHZtj94fvh | Quaternius (https://poly.pizza/u/Quaternius) | Public Domain (CC0) | Scaled, rotated, new material (Coin) |
+| `Assets/Textures/Mountain/Grass` | Grass 005 (2 Feb 2025) | https://ambientcg.com/view?id=Grass005 | ambientCG | CC0 1.0 (public domain) | Applied to hill and mountain materials |
+| `Assets/Textures/Mountain/Rock` | Rock 052 (1 Jul 2023) | https://ambientcg.com/view?id=Rock052 | ambientCG | CC0 1.0 (public domain) | Applied to mountain and cliff materials |
+| `Assets/Art/Models/Mountains/Mountain_Apelab` | "Mountain" (`Mountain_A`) | https://poly.pizza/m/4xucklausi7 | apelab (via Poly Pizza) | CC BY 3.0 | Scaled, pivot set to base (`y = 0`), used in `Snow_A_L` prefab |
+| `Assets/Art/Models/Mountains/Mountain_Quaternius_1` | "Mountains" | https://poly.pizza/m/w9VBrh7Nz0 | Quaternius (via Poly Pizza) | Public Domain (CC0) | Scaled, pivot set to base (`y = 0`), used in `Snow_B_S` prefab |
+| `Assets/Art/Models/Mountains/MountainGroup_Quaternius` | "Mountain Group" | https://poly.pizza/m/a52gSEEq8X | Quaternius (via Poly Pizza) | Public Domain (CC0) | Scaled, pivot set to base (`y = 0`), used in `Snow_C_S` prefab |
+| `Assets/Art/Models/Mountains/Mountain_Quaternius_2` | "Mountain" *(verify exact link: `XY4ej3Zg3I` or `7HYR2s9JVi`)* | https://poly.pizza/m/XY4ej3Zg3I / https://poly.pizza/m/7HYR2s9JVi | Quaternius (via Poly Pizza) | Public Domain (CC0) | Scaled, pivot set to base (`y = 0`), used in `Snow_D_S` prefab |
+| `Assets/Art/Models/Mountains/Mountains_WinterPack` | Winter Mountains 3D Low Poly Pack (4 Feb 2020) | https://opengameart.org/content/winter-mountains-3d-low-poly-pack | CraftPix.net 2D Game Assets | OGA-BY 3.0 | Scaled, pivot set to base (`y = 0`), used in `Mountain_C_S`, `Mountain_D_S`, `Mountain_E_S`, and `Waterfall_L` prefabs |
+| `Assets/Art/Models/Water/LowPolyIsland` | "Low Poly Island" | https://skfb.ly/6GxPX | Stefano (Sketchfab) | CC BY 4.0 (Attribution 4.0) | Combined with mountain mesh to create `Waterfall_L` prefab |
+| `Assets/Art/Models/Industries/Farm/FarmBuildingPack` | Farm Buildings Pack | https://quaternius.com/packs/farmbuildings.html | Quaternius (https://www.patreon.com/quaternius) | CC0 1.0 (public domain) | Used in `Industry_Farm` prefab |
+| `Assets/Art/Models/Industries/Farm/Tractor_5TGoA5N14c5` | "Tractor" (OBJ) | https://poly.pizza/m/5TGoA5N14c5 | Poly by Google (via Poly Pizza) | CC BY 3.0 | Used in `Industry_Farm` prefab |
+| `Assets/Art/Models/Industries/Farm/FieldOfWheat_cNX9BRNG6ep` | "Field of wheat" (OBJ) | https://poly.pizza/m/eWhaaKNh755 | Poly by Google (via Poly Pizza) | CC BY 3.0 | Used in `Industry_Farm` prefab |
+| `Assets/Art/Models/Industries/Water/TreatmentPlant_cQw7-Eqpmok` | "Очистительный комплекс" (OBJ) | https://poly.pizza/m/cQw7-Eqpmok | Компания Экосервис (via Poly Pizza) | CC BY 3.0 | Used in `Industry_WaterPlant` prefab |
+| `Assets/Art/Models/Industries/Water/WaterTower_9ula4286qq1` | "Water tower" | https://poly.pizza/m/9ula4286qq1 | Poly by Google (via Poly Pizza) | CC BY 3.0 | Used in `Industry_WaterPlant` prefab |
+| `Assets/Art/Models/Industries/Coal/MiningCave` | Low Poly Mining & Cave Asset Pack – 30 Free 3D Models | https://dglopez.itch.io/low-poly-mining-cave-asset-pack-30-free-3d-models | dglopez | Custom / Itch.io Pack License (Personal & commercial project use; no resale/redistribution as standalone assets) | Used in `Industry_CoalMine` prefab |
+| `Assets/Art/Models/Industries/Wood/WoodPile_8ueXsvnRjC1` | "Wood Pile" (OBJ) | https://poly.pizza/m/8ueXsvnRjC1 | K H (Kash) (via Poly Pizza) | CC BY 3.0 | Used in `Industry_Sawmill` prefab |
+| `Assets/Art/Models/Industries/Wood/Sawmill` | "Sawmill" / "Sawmill Saw" | https://poly.pizza/m/suqpa3jKWg | Quaternius (via Poly Pizza) | Public Domain (CC0) | Used in `Industry_Sawmill` prefab |
+| `Assets/Art/Models/Industries/Wood/FactoryKit` & `Conveyor_Belt` | Factory Kit (3.0) (1 May 2026) | https://kenney.nl | Kenney (www.kenney.nl) | CC0 1.0 (public domain) | Created `Conveyor_Belt` prefab from Factory Kit (not yet added to Prefabs folder) |
+| `Assets/Art/Models/Industries/Factories/Factory` | "Factory" | https://sketchfab.com/3d-models/factory-7ac166a863674a818261ba0bb1769af7 | BONOMI STUDIO (via Sketchfab) | CC BY 4.0 (Attribution 4.0) | Used in `Factory_Food` prefab |
+| `Assets/Art/Models/Bridge/MetalBridge_on7Ou` | "Metal Bridge" | https://skfb.ly/on7Ou | Vladyslav Holhanov (Sketchfab) | CC BY 4.0 (Attribution 4.0) | Used in `Bridge_L1.7` prefab (`Assets/Prefabs/Environment/Bridge_L1.7`) |
+| `Assets/Art/Models/Water/MaidensTower_37f245` | "Maiden's Tower" | https://sketchfab.com/3d-models/maidens-tower-37f24564b1c446e7b2e99d5ae635ceda | Erbay Çelik (Sketchfab) | CC BY 4.0 (Attribution 4.0) | *(Add changes for `RiverB` and `Island_B` prefabs)* |
+| `Assets/Art/Models/Water/LowPolyForest_oq6IA` | "Free Low Poly Forest" | https://skfb.ly/oq6IA | purepoly (Sketchfab) | CC BY 4.0 (Attribution 4.0) | Used in `Forest_Patch_L` prefab (`Assets/Prefabs/Environment/Forest_Patch_L`) |
+| `Assets/Art/Models/Water/LowPolyForest_Alt` | Low poly forest *(verify source/author/license)* | *(add source URL)* | *(add author)* | *(add license)* | *(Add changes for environment prefabs)* |
+| `Assets/Art/Models/Water/Survivor_69GvV` | "Survivor?" | https://skfb.ly/69GvV | pixeldad (Sketchfab) | CC BY 4.0 (Attribution 4.0) | Used in `Island_A` prefab (`Assets/Prefabs/Environment/Island_A`) |
+| `Assets/Art/Models/Water/PiratesVillageDemo_oJNtw` | "Free Demo of Low Poly Pirates Village Life Pack" | https://skfb.ly/oJNtw | Syoma Pozdeev (Sketchfab) | CC BY 4.0 (Attribution 4.0) | Used in `Island_C` prefab (`Assets/Prefabs/Environment/Island_C`) |
+| `Assets/Art/Models/Water/Pond_1XazZeNBWG_` | "Pond" | https://poly.pizza/m/1XazZeNBWG_ | Jarlan Perez (via Poly Pizza) | CC BY 3.0 | Used in `Lake_A` prefab (`Assets/Prefabs/Environment/Lake_A`) |
+| `Assets/Art/Models/Water/Pond_cYUMQWc-BOV` | "Pond" | https://poly.pizza/m/cYUMQWc-BOV | jeremy (via Poly Pizza) | CC BY 3.0 | Used in `Lake_B` prefab (`Assets/Prefabs/Environment/Lake_B`) |
+| `Assets/Art/Models/Water/Nature_0nsE2b8uXZy` | "Nature" | https://poly.pizza/m/0nsE2b8uXZy | 3Donimus (via Poly Pizza) | CC BY 3.0 | Used in `River_A` prefab (`Assets/Prefabs/Environment/River_A`) |
 
+## UI icons
+
+| Files / folders in the project | Asset | Source URL | Author | License | Changes made by the team |
+|---|---|---|---|---|---|
+| `Assets/Textures/UI/Cargo` (`coal`) | Coal wagon icon | https://game-icons.net/1x1/delapouite/coal-wagon.html#download | Delapouite | CC BY 3.0 | Used as ore cargo UI icon |
+| `Assets/Textures/UI/Cargo/food.png` | Full pizza icon | https://game-icons.net/1x1/delapouite/full-pizza.html#download | Delapouite | CC BY 3.0 | Used as food UI icon |
+| `Assets/Textures/UI/Cargo` (`food2`) | Noodles icon | https://game-icons.net/1x1/delapouite/noodles.html#download | Delapouite | CC BY 3.0 | Used as secondary food UI icon |
+| `Assets/Textures/UI/Cargo` (`grain`) | Grain icon | https://game-icons.net/1x1/delapouite/grain.html#download | Dialogite | CC BY 3.0 | Used as grain cargo UI icon |
+| `Assets/Textures/UI/Cargo` (`lumber`) | Wood beam icon | https://game-icons.net/1x1/delapouite/wood-beam.html#download | Delapouite | CC BY 3.0 | Used as lumber cargo UI icon |
+| `Assets/Textures/UI/Cargo` (`mail`) | Envelope icon | https://game-icons.net/1x1/lorc/envelope.html#download | Lorc | CC BY 3.0 | Used as mail cargo UI icon |
+| `Assets/Textures/UI/Cargo` (`passengers`) | Tabletop players icon | https://game-icons.net/1x1/delapouite/tabletop-players.html#download | Delapouite | CC BY 3.0 | Used as passengers UI icon |
+| `Assets/Textures/UI/Cargo` (`water tank`) | Water tank icon | https://game-icons.net/1x1/delapouite/water-tank.html#download | Delapouite | CC BY 3.0 | Added as extra water tank UI icon |
+| `Assets/Textures/UI/Cargo` (`wood`) | Wood Pile icon | https://game-icons.net/1x1/delapouite/wood-pile.html#download | Delapouite | CC BY 3.0 | Used as logs/wood cargo UI icon |
 
 ## Map
 
@@ -33,9 +73,6 @@ Every external asset used in the project, with source, author and license.
 | `BGM_Bossa_Nova_Remix` | Bossa Nova Remix (featuring migfus20, congusbongus, FrancisLeeMusic) | https://opengameart.org/content/bossa-nova-0#comment-form | migfus20, congusbongus, FrancisLeeMusic | CC-BY 3.0, CC-BY 4.0 | Trimmed, converted |
 | `BGM_Apple_Cider` | Apple Cider | https://opengameart.org/content/apple-cider | Zane Little Music | CC0 | Trimmed, converted |
 | `BGM_Folk_Guitar_Ambience` | Folk Guitar Music Track | https://freesound.org/s/246315/ | Dvideoguy | CC0 | Trimmed, converted |
-|`BGM_Acoustic_Guitar_Ambience` | Acoustic Guitar Melody Picking Relaxing | https://freesound.org/s/523825/ |Garuda1982 | CC0 | Trimmed, converted |
-| `BGM_Rural_Ambience` | Post‑Rain Birdsong in Large Cherry Tree | https://freesound.org/s/846299/ | TSP-Talk | CC0 | Trimmed, converted|
+| `BGM_Acoustic_Guitar_Ambience` | Acoustic Guitar Melody Picking Relaxing | https://freesound.org/s/523825/ | Garuda1982 | CC0 | Trimmed, converted |
+| `BGM_Rural_Ambience` | Post‑Rain Birdsong in Large Cherry Tree | https://freesound.org/s/846299/ | TSP-Talk | CC0 | Trimmed, converted |
 | `BGM_Game_Loop` | 149 BPM chill relaxing 13 second game atmosphere music | https://freesound.org/s/818507/ | broggythedaoist | CC0 | Trimmed, converted |
-
-
-
