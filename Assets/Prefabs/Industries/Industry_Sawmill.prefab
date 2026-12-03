@@ -3073,7 +3073,7 @@ PrefabInstance:
     - target: {fileID: 8603263416986923119, guid: dc3eedfdc94879046884bcad4d4f13e7, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: -1960446301585473965, guid: 91ed65261112d4d40ad20d75c4ff7fb5, type: 3}
+      objectReference: {fileID: 2100000, guid: 3dde79f47de11ce42a89d549f7a571e1, type: 2}
     - target: {fileID: 8771717946825049106, guid: dc3eedfdc94879046884bcad4d4f13e7, type: 3}
       propertyPath: m_Name
       value: Conveyor_Belt
