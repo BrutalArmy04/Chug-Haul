@@ -55,15 +55,15 @@ namespace ChugHaul.Core
         /// <summary>Seconds per in-game month.</summary>
         public float MonthLength = 60f;
         public int TrainMaintenance = 5;
-        public float LineMaintenancePerUnit = 0.5f;
+        public float LineMaintenancePerUnit = 0.25f;
         public int RepossessAfterMonths = 3;
         /// <summary>Fraction of the price refunded when a train is repossessed.</summary>
         public float RepossessRefund = 0.5f;
 
         // ---- Terrain ----
-        public float UphillPenalty = 0.25f;
+        public float UphillPenalty = 0.1f;
         public float MinSpeedFactor = 0.3f;
         public float GradientCostFactor = 0.5f;
-        public float WaterCostFactor = 2f;
+        public float WaterCostFactor = 0.5f;
     }
 }

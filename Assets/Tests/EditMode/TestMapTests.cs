@@ -12,15 +12,15 @@ namespace ChugHaul.Core.Tests
         private CargoCatalog catalog;
 
         // The sketch posted in #core. If the map changes, update the sketch and this table.
-        private static readonly (int id, string name, NodeKind kind, float x, float z)[] SketchNodes =
+        private static readonly (int id, string name, NodeKind kind, float x, float z, int altitude)[] SketchNodes =
         {
-            (1, "Bucharest", NodeKind.City, 0f, 0f),
-            (2, "Brasov", NodeKind.City, 2f, 14f),
-            (3, "Sibiu", NodeKind.City, 16f, 14f),
-            (4, "Cluj", NodeKind.City, 18f, 0f),
-            (5, "Farm", NodeKind.Industry, -6f, -4f),
-            (6, "Forest", NodeKind.Industry, 24f, 6f),
-            (7, "Mine", NodeKind.Industry, 22f, 18f),
+            (1, "Bucharest", NodeKind.City, 0f, 0f, 0),
+            (2, "Brasov", NodeKind.City, 2f, 14f, 3),
+            (3, "Sibiu", NodeKind.City, 16f, 14f, 1),
+            (4, "Cluj", NodeKind.City, 18f, 0f, 1),
+            (5, "Farm", NodeKind.Industry, -6f, -4f, 0),
+            (6, "Forest", NodeKind.Industry, 24f, 6f, 3),
+            (7, "Mine", NodeKind.Industry, 22f, 18f, 1),
         };
 
         private static readonly (int id, int[] stops, int cost)[] SketchLines =
@@ -96,6 +96,7 @@ namespace ChugHaul.Core.Tests
                 Assert.That(node.Kind, Is.EqualTo(expected.kind), expected.name);
                 Assert.That(node.X, Is.EqualTo(expected.x), expected.name);
                 Assert.That(node.Z, Is.EqualTo(expected.z), expected.name);
+                Assert.That(node.Altitude, Is.EqualTo(expected.altitude), expected.name);
             }
         }
 
@@ -112,6 +113,46 @@ namespace ChugHaul.Core.Tests
                 Assert.That(line.Stops.Select(n => n.Id).ToArray(), Is.EqualTo(expected.stops),
                     $"line {expected.id}");
                 Assert.That(line.Cost, Is.EqualTo(expected.cost), $"line {expected.id}");
+            }
+        }
+
+        [Test]
+        public void OnlyLine4CrossesWater()
+        {
+            foreach (Line line in map.Lines)
+            {
+                foreach (Segment segment in line.Segments)
+                    Assert.That(segment.CrossesWater, Is.EqualTo(line.Id == 4), $"line {line.Id}");
+            }
+        }
+
+        [Test]
+        public void Gradients_MatchTheSketch()
+        {
+            Assert.That(map.GetLine(6).Segments[0].Gradient, Is.EqualTo(0.24f).Within(0.01f));
+            Assert.That(map.GetLine(5).Segments[1].Gradient, Is.EqualTo(0.21f).Within(0.01f));
+            Assert.That(map.GetLine(5).Segments[2].Gradient, Is.EqualTo(0.14f).Within(0.01f));
+            Assert.That(map.GetLine(4).Segments[0].Gradient, Is.EqualTo(0.06f).Within(0.01f));
+            Assert.That(map.GetLine(3).Segments[0].Gradient, Is.EqualTo(0f));
+            Assert.That(map.GetLine(7).Segments[0].Gradient, Is.EqualTo(0f));
+        }
+
+        [Test]
+        public void SteepSegments_AreSteeperThanEverySegmentOfTheGentleLines()
+        {
+            Segment line6 = map.GetLine(6).Segments[0];
+            Segment bucharestBrasov = map.GetLine(5).Segments[1];
+            Assert.That(bucharestBrasov.From.Name, Is.EqualTo("Bucharest"));
+            Assert.That(bucharestBrasov.To.Name, Is.EqualTo("Brasov"));
+
+            foreach (int id in new[] { 3, 4, 7 })
+            {
+                foreach (Segment segment in map.GetLine(id).Segments)
+                {
+                    Assert.That(line6.Gradient, Is.GreaterThan(segment.Gradient), $"L6 vs line {id}");
+                    Assert.That(bucharestBrasov.Gradient, Is.GreaterThan(segment.Gradient),
+                        $"Bucharest - Brasov vs line {id}");
+                }
             }
         }
 

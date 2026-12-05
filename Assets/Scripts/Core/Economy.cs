@@ -14,6 +14,8 @@ namespace ChugHaul.Core
         public event Action<Train> TrainBought;
         public event Action<Train> TrainDeparted;
         public event Action<Train, DeliveryResult> TrainArrived;
+        public event Action<int> MaintenanceCharged;
+        public event Action<Train> TrainRepossessed;
 
         public Economy(GameState gameState, Network network, EconomyConfig config = null)
         {
@@ -30,6 +32,11 @@ namespace ChugHaul.Core
             Depot = new DepotSystem(this.network, Cargos, this.config);
             Production = new ProductionSystem(this.network, Depot, this.config);
             Factories = new FactorySystem(this.network, Demand, Depot, this.config);
+            Terrain = new Terrain(this.config);
+            Maintenance = new MaintenanceSystem(this.gameState, this.network, Terrain, this.config, trains);
+
+            Maintenance.MaintenanceCharged += amount => MaintenanceCharged?.Invoke(amount);
+            Maintenance.TrainRepossessed += train => TrainRepossessed?.Invoke(train);
         }
 
         /// <summary>Every cargo kind in the game.</summary>
@@ -43,6 +50,15 @@ namespace ChugHaul.Core
 
         /// <summary>City factories turning raw material into products.</summary>
         public FactorySystem Factories { get; }
+
+        public Terrain Terrain { get; }
+
+        public MaintenanceSystem Maintenance { get; }
+
+        public int GetMonthlyMaintenance()
+        {
+            return Maintenance.GetMonthlyMaintenance();
+        }
 
         /// <summary>What a train could load at this node right now.</summary>
         public IReadOnlyList<OfferItem> GetOffer(Node node)
@@ -59,6 +75,14 @@ namespace ChugHaul.Core
             Demand.Tick(dt);
             Production.Tick(dt);
             Factories.Tick(dt);
+            Maintenance.Tick(dt);
+        }
+
+        public int GetLinePrice(Line line)
+        {
+            if (line == null) throw new ArgumentNullException(nameof(line));
+
+            return (int)Math.Round(line.Cost * config.LinePriceFactor * Terrain.CostFactor(line));
         }
 
         public BuyResult TryBuyLine(int lineId)
@@ -74,7 +98,10 @@ namespace ChugHaul.Core
             if (line.IsActive)
                 return BuyResult.AlreadyActive;
 
-            int price = (int)Math.Round(line.Cost * config.LinePriceFactor);
+            if (gameState.Coins < 0)
+                return BuyResult.InDebt;
+
+            int price = GetLinePrice(line);
 
             if (gameState.Coins < price)
                 return BuyResult.NotEnoughCoins;
@@ -110,9 +137,11 @@ namespace ChugHaul.Core
             if (trains.ContainsKey(lineId))
                 return BuyResult.AlreadyHasTrain;
 
-            // Strict spending for now; the debt task changes this later.
-            if (!gameState.TrySpend(config.TrainPrice))
-                return BuyResult.NotEnoughCoins;
+            if (gameState.Coins < 0)
+                return BuyResult.InDebt;
+
+            // A train may be bought on debt, but only while the balance is not already negative.
+            gameState.Charge(config.TrainPrice);
 
             var train = new Train(line, config.TrainCapacity, config.LocomotiveMass);
             trains.Add(lineId, train);
@@ -199,6 +228,8 @@ namespace ChugHaul.Core
 
             if (result.Total > 0)
                 gameState.Earn(result.Total);
+
+            Maintenance.RecordIncome(train, result.Total);
 
             TrainArrived?.Invoke(train, result);
 

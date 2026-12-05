@@ -27,11 +27,13 @@ namespace ChugHaul.Core
         [Obsolete("Use Stops[Stops.Count - 1]. Kept so M1 View code compiles until the View task replaces it.")]
         public Node NodeB => _stops[_stops.Length - 1];
 
-        public Line(int id, IReadOnlyList<Node> stops, int cost)
+        public Line(int id, IReadOnlyList<Node> stops, int cost, IReadOnlyList<bool> crossesWater = null)
         {
             if (stops == null) throw new ArgumentNullException(nameof(stops));
             if (stops.Count < 2)
                 throw new ArgumentException("A line needs at least 2 stops.", nameof(stops));
+            if (crossesWater != null && crossesWater.Count != stops.Count - 1)
+                throw new ArgumentException("Give one water flag per segment.", nameof(crossesWater));
 
             var seen = new HashSet<Node>();
             _stops = new Node[stops.Count];
@@ -53,7 +55,7 @@ namespace ChugHaul.Core
             float total = 0f;
             for (int i = 0; i < _segments.Length; i++)
             {
-                _segments[i] = new Segment(_stops[i], _stops[i + 1]);
+                _segments[i] = new Segment(_stops[i], _stops[i + 1], crossesWater != null && crossesWater[i]);
                 total += _segments[i].Length;
             }
             Length = total;

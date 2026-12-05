@@ -149,17 +149,17 @@ namespace ChugHaul.Core.Tests
         }
 
         [Test]
-        public void TryBuyTrain_NotEnoughCoins_ChangesNothing()
+        public void TryBuyTrain_NotEnoughCoins_GoesIntoDebt()
         {
-            gameState = new GameState(50);
-            economy = new Economy(gameState, network);
-            economy.TryBuyLine(1); // leaves 0 coins
+            gameState = new GameState(60);
+            economy = new Economy(gameState, network, new EconomyConfig { TrainPrice = 40 });
+            economy.TryBuyLine(1); // leaves 10 coins
 
             BuyResult result = economy.TryBuyTrain(1);
 
-            Assert.That(result, Is.EqualTo(BuyResult.NotEnoughCoins));
-            Assert.That(gameState.Coins, Is.EqualTo(0));
-            Assert.That(economy.GetTrain(1), Is.Null);
+            Assert.That(result, Is.EqualTo(BuyResult.Ok));
+            Assert.That(gameState.Coins, Is.EqualTo(-30));
+            Assert.That(economy.GetTrain(1), Is.Not.Null);
         }
 
         [Test]

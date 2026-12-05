@@ -75,6 +75,7 @@ namespace ChugHaul.View
             economy.Depot.DepotChanged += OnDepotChanged;
             economy.Demand.DemandChanged += OnDemandChanged;
             economy.TrainDeparted += OnTrainDeparted;
+            economy.TrainRepossessed += OnTrainRepossessed;
         }
 
         void OnDisable()
@@ -83,6 +84,7 @@ namespace ChugHaul.View
             economy.Depot.DepotChanged -= OnDepotChanged;
             economy.Demand.DemandChanged -= OnDemandChanged;
             economy.TrainDeparted -= OnTrainDeparted;
+            economy.TrainRepossessed -= OnTrainRepossessed;
         }
 
         void Update()
@@ -109,6 +111,11 @@ namespace ChugHaul.View
         void OnTrainDeparted(Train departed)
         {
             if (departed == train) Close();
+        }
+
+        void OnTrainRepossessed(Train repossessed)
+        {
+            if (repossessed == train) Close();
         }
 
         // ---- Destination ----

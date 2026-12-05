@@ -84,6 +84,38 @@ namespace ChugHaul.Core.Tests
         }
 
         [Test]
+        public void Charge_CanGoBelowZero_AndFiresMoneyChanged()
+        {
+            GameState state = new GameState(10);
+            int received = 0;
+            state.MoneyChanged += amount => received = amount;
+
+            state.Charge(40);
+
+            Assert.That(state.Coins, Is.EqualTo(-30));
+            Assert.That(received, Is.EqualTo(-30));
+        }
+
+        [Test]
+        public void Charge_NegativeAmount_Throws()
+        {
+            GameState state = new GameState(100);
+
+            Assert.Throws<ArgumentOutOfRangeException>(
+                () => state.Charge(-10)
+            );
+        }
+
+        [Test]
+        public void TrySpend_StaysStrict_WhenChargeWouldNot()
+        {
+            GameState state = new GameState(10);
+
+            Assert.That(state.TrySpend(40), Is.False);
+            Assert.That(state.Coins, Is.EqualTo(10));
+        }
+
+        [Test]
         public void Earn_NegativeAmount_Throws()
         {
             GameState state = new GameState(100);

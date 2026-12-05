@@ -45,5 +45,17 @@ namespace ChugHaul.Core
             Coins = checked(Coins + amount);
             MoneyChanged?.Invoke(Coins);
         }
+
+        public void Charge(int amount)
+        {
+            if (amount < 0)
+                throw new ArgumentOutOfRangeException(nameof(amount));
+
+            if (amount == 0)
+                return;
+
+            Coins = checked(Coins - amount);
+            MoneyChanged?.Invoke(Coins);
+        }
     }
 }
