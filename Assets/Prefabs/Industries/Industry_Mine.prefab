@@ -239,7 +239,6 @@ GameObject:
   - component: {fileID: 8751941734775007339}
   - component: {fileID: 5842912914694963543}
   - component: {fileID: 7885796854177721027}
-  - component: {fileID: 2937443255667080293}
   m_Layer: 0
   m_Name: Mine_Dust
   m_TagString: Untagged
@@ -2527,28 +2526,6 @@ ParticleSystemRenderer:
   m_MeshWeighting1: 1
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
---- !u!95 &2937443255667080293
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3284537094255789087}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 30fbd940abcf16f4b8dc402ed787cbb3, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &5234308024735273907
 GameObject:
   m_ObjectHideFlags: 0
