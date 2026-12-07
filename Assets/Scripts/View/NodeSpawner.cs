@@ -1,32 +1,36 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 using ChugHaul.Core;
 
 namespace ChugHaul.View
 {
     // Builds the 3D object for each node: the prefab for its kind (an industry's by the cargo it
-    // makes), a factory building beside cities that have one, and the production feedback.
+    // makes), a factory building beside cities that have one (by what the factory makes), and the
+    // production feedback.
     // Every node gets a plain root that owns its NodeView, with the art as children, so clicking
     // works whatever the art: its colliders go on the Selectable layer, and art without a
     // collider gets one around its renderers.
     public class NodeSpawner : MonoBehaviour
     {
         [Serializable]
-        struct IndustryPrefab
+        struct CargoPrefab
         {
-            public string cargo;      // what the industry makes (CargoType.Name): Grain, Logs, Ore
-            public GameObject prefab; // farm, forest, mine
+            public string cargo;      // what the building makes (CargoType.Name)
+            public GameObject prefab;
         }
 
         const string SelectableLayer = "Selectable"; // the layer SelectionController raycasts against
 
         [SerializeField] GameObject cityPrefab;
-        [SerializeField] IndustryPrefab[] industryPrefabs;
+        [SerializeField] CargoPrefab[] industryPrefabs;     // by what the industry makes: Grain → farm, Logs → forest, Ore → mine
         [SerializeField] GameObject fallbackIndustryPrefab; // for an industry without its own prefab yet
 
         [Header("Factories")]
-        [SerializeField] GameObject factoryPrefab;          // placed beside cities that have a factory
+        [SerializeField] CargoPrefab[] factoryPrefabs;      // by what the factory makes: Food → food plant, Lumber → sawmill
+        [FormerlySerializedAs("factoryPrefab")]
+        [SerializeField] GameObject fallbackFactoryPrefab;  // for a factory without its own prefab yet
         [SerializeField] float factoryDistance = 2.5f;      // from the city's centre, on the side with no track
 
         [Header("Stalled marker")]
@@ -41,9 +45,9 @@ namespace ChugHaul.View
 
             GameObject art = Place(ArtFor(node), root.transform, Vector3.zero);
 
-            GameObject factory = null;
-            if (node.Factory != null && factoryPrefab != null)
-                factory = Place(factoryPrefab, root.transform, FreeDirection(node, network) * factoryDistance);
+            GameObject factory = node.Factory != null
+                ? Place(FactoryArtFor(node.Factory), root.transform, FreeDirection(node, network) * factoryDistance)
+                : null;
 
             MakeClickable(root);
             var view = root.AddComponent<NodeView>();
@@ -62,13 +66,24 @@ namespace ChugHaul.View
         {
             if (node.Kind == NodeKind.City || node.Produces.Count == 0) return cityPrefab;
 
-            string made = node.Produces[0].Name;
-            if (industryPrefabs != null)
-            {
-                foreach (IndustryPrefab entry in industryPrefabs)
-                    if (entry.cargo == made && entry.prefab != null) return entry.prefab;
-            }
+            GameObject art = Find(industryPrefabs, node.Produces[0].Name);
+            if (art != null) return art;
             return fallbackIndustryPrefab != null ? fallbackIndustryPrefab : cityPrefab;
+        }
+
+        // Null (no building) only if neither the factory's product nor the fallback has a prefab.
+        GameObject FactoryArtFor(Factory factory)
+        {
+            GameObject art = Find(factoryPrefabs, factory.Output.Name);
+            return art != null ? art : fallbackFactoryPrefab;
+        }
+
+        static GameObject Find(CargoPrefab[] prefabs, string cargo)
+        {
+            if (prefabs == null) return null;
+            foreach (CargoPrefab entry in prefabs)
+                if (entry.cargo == cargo && entry.prefab != null) return entry.prefab;
+            return null;
         }
 
         // An art prefab as a child of the node. Any SelectableView it brings is removed, so a

@@ -1035,9 +1035,18 @@ MonoBehaviour:
   cityPrefab: {fileID: 6064725873271399738, guid: 1472c97d63be6c140804980be703aaa9, type: 3}
   industryPrefabs:
   - cargo: Logs
-    prefab: {fileID: 4184643284563823094, guid: c31dcfa106523b241a1e981c4c09e044, type: 3}
+    prefab: {fileID: 8073930573266794398, guid: d4e55524351f8b24fa259a23a4740734, type: 3}
+  - cargo: Grain
+    prefab: {fileID: 2783647764401573044, guid: d9faa0a5a10e96747897b6fef670eb36, type: 3}
+  - cargo: Ore
+    prefab: {fileID: 1669076496720515924, guid: 8d070516163641946925a96bb8c412ae, type: 3}
   fallbackIndustryPrefab: {fileID: 4738098431915879535, guid: ec5e2dbdc8e175d4e8ea8a6c0d63916c, type: 3}
-  factoryPrefab: {fileID: 4738098431915879535, guid: ec5e2dbdc8e175d4e8ea8a6c0d63916c, type: 3}
+  factoryPrefabs:
+  - cargo: Food
+    prefab: {fileID: 8651584560345169817, guid: 30483146c4b8ffb4abb546287d848499, type: 3}
+  - cargo: Lumber
+    prefab: {fileID: 760459713843404285, guid: b3012142a808dc54d9ba3e34f8a1ae7c, type: 3}
+  fallbackFactoryPrefab: {fileID: 4738098431915879535, guid: ec5e2dbdc8e175d4e8ea8a6c0d63916c, type: 3}
   factoryDistance: 2.5
   stalledMarkerPrefab: {fileID: 3631282584485953376, guid: faee2af92227b48418dc45bfec2090ea, type: 3}
   stalledMarkerHeight: 2.5
