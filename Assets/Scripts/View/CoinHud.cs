@@ -33,6 +33,8 @@ namespace ChugHaul.View
         bool hasLast; // false until the first value is shown
         Coroutine punchRoutine;
         readonly List<GameObject> activePopups = new List<GameObject>();
+        TMP_Text lastCoinPopup;   // the newest "+N"/"-N" by the counter, and the frame it appeared,
+        int lastCoinPopupFrame;   // so the month's maintenance can label its own "-N"
 
         GameState state;
         Economy economy;
@@ -68,6 +70,8 @@ namespace ChugHaul.View
             {
                 economy.TrainArrived -= OnTrainArrived;
                 economy.TrainArrived += OnTrainArrived;
+                economy.MaintenanceCharged -= OnMaintenanceCharged;
+                economy.MaintenanceCharged += OnMaintenanceCharged;
             }
             hasLast = false; // reset the last value so we don't spawn a popup on re-enable
             OnMoneyChanged(state.Coins); // show the current value right away
@@ -76,9 +80,32 @@ namespace ChugHaul.View
         void Unsubscribe()
         {
             if (state != null) state.MoneyChanged -= OnMoneyChanged;
-            if (economy != null) economy.TrainArrived -= OnTrainArrived;
+            if (economy != null)
+            {
+                economy.TrainArrived -= OnTrainArrived;
+                economy.MaintenanceCharged -= OnMaintenanceCharged;
+            }
             hasLast = false;
         }
+
+        // Core charges first (MoneyChanged has just shown "-12" by the counter), then reports
+        // what it was for. Label that popup "-12 maintenance" instead of adding a second one.
+        // A month with nothing to pay for charges nothing and shows nothing.
+        void OnMaintenanceCharged(int amount)
+        {
+            if (amount <= 0) return;
+
+            if (!PopupFromThisFrame())
+                SpawnPopup(-amount); // the counter wasn't updated this frame (e.g. HUD just enabled)
+
+            if (PopupFromThisFrame())
+            {
+                lastCoinPopup.text += " maintenance";
+                lastCoinPopup.textWrappingMode = TextWrappingModes.NoWrap;
+            }
+        }
+
+        bool PopupFromThisFrame() => lastCoinPopup != null && lastCoinPopupFrame == Time.frameCount;
 
         void OnMoneyChanged(int coins)
         {
@@ -154,6 +181,8 @@ namespace ChugHaul.View
             popup.text = delta > 0 ? $"+{delta}" : $"-{-delta}";
             popup.color = delta > 0 ? gainColor : spendColor;
             activePopups.Add(popup.gameObject);
+            lastCoinPopup = popup;
+            lastCoinPopupFrame = Time.frameCount;
             StartCoroutine(PopupRoutine(popup));
         }
 
