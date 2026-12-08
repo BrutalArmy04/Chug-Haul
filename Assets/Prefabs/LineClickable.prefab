@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 3977589680036083484}
   - component: {fileID: 7026401913091012596}
   - component: {fileID: 2999967887214478088}
+  - component: {fileID: 6169097172471360307}
   m_Layer: 3
   m_Name: LineClickable
   m_TagString: Untagged
@@ -66,3 +67,19 @@ MonoBehaviour:
   pivotAtCenter: 0
   endPadding: 1
   ghostMaterial: {fileID: 5961886273506372552, guid: dc2c8e80d57bfae46bb4e7e0434e0af3, type: 3}
+--- !u!114 &6169097172471360307
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8624082566854192154}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 53666dec4a5818c479ed5baeea2cbb56, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ChugHaul.View::ChugHaul.View.BridgeBuilder
+  bridgePrefab: {fileID: 732868142598773430, guid: 9cb36da2b787c0646a5a3e1ebd04bbb9, type: 3}
+  bridgeLength: 1.7
+  bankMargin: 0.3
+  probeSpacing: 0.1

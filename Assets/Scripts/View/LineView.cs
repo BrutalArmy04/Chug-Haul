@@ -4,11 +4,12 @@ using ChugHaul.Core;
 
 namespace ChugHaul.View
 {
-    // Track and click area for one line, through all of its stops.
+    // Track, bridges and click area for one line, through all of its stops.
     // Colliders live on one child per segment, so clicking any part of the line selects it.
     public class LineView : SelectableView
     {
         [SerializeField] TrackBuilder track;
+        BridgeBuilder bridges; // optional, on the same prefab
         readonly List<Vector3> stops = new List<Vector3>();
 
         public void Init(Line line, float width = 1f, float height = 0.3f, float endPadding = 1f)
@@ -26,9 +27,16 @@ namespace ChugHaul.View
             track = GetComponent<TrackBuilder>();
             track.ShowGhost(stops);
             if (line.IsActive) track.ShowSolid(stops);   // handles lines already active at start
+
+            // Bridges appear with the solid track, when the line is bought.
+            if (TryGetComponent(out bridges)) bridges.Build(line, line.IsActive);
         }
 
-        public void OnActivated() { track.ShowSolid(stops); }
+        public void OnActivated()
+        {
+            track.ShowSolid(stops);
+            if (bridges != null) bridges.SetVisible(true);
+        }
 
         // One thin box per segment. Shortened only at the line's two ends, so it doesn't overlap
         // those cities' colliders. At middle stops the boxes meet (the city's own collider still
