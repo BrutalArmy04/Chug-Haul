@@ -561,6 +561,46 @@ namespace ChugHaul.Core.Tests
             Assert.That(eco.GetTrain(1).TotalMass, Is.EqualTo(20));
         }
 
+        [Test]
+        public void MassWith_EmptyOrNoLoad_IsLocomotiveMass()
+        {
+            BuyLineAndTrain();
+            Train train = economy.GetTrain(1);
+
+            Assert.That(train.MassWith(Load()), Is.EqualTo(config.LocomotiveMass));
+            Assert.That(train.MassWith(null), Is.EqualTo(config.LocomotiveMass));
+        }
+
+        [Test]
+        public void MassWith_AddsEachWagon_WithoutLoadingAnything()
+        {
+            BuyLineAndTrain();
+            Train train = economy.GetTrain(1);
+            CargoType food = Kind("Food");
+            CargoType ore = Kind("Ore");
+
+            int planned = train.MassWith(Load(food, ore, ore));
+
+            Assert.That(planned, Is.EqualTo(config.LocomotiveMass + food.WagonMass + 2 * ore.WagonMass));
+            Assert.That(train.Cargo.Count, Is.Zero);
+            Assert.That(train.TotalMass, Is.EqualTo(config.LocomotiveMass));
+        }
+
+        [Test]
+        public void MassWith_EqualsTotalMassOnceThatLoadIsAboard()
+        {
+            BuyLineAndTrain();
+            Train train = economy.GetTrain(1);
+            CargoType food = Kind("Food");
+            Stock(nodeA, food, 2);
+            Cargo load = Load(food, food);
+
+            int planned = train.MassWith(load);
+
+            Assert.That(economy.TryDispatch(1, nodeB, load), Is.EqualTo(DispatchResult.Ok));
+            Assert.That(train.TotalMass, Is.EqualTo(planned));
+        }
+
         // ---------- Delivery ----------
 
         private sealed class Scene

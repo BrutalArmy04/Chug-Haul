@@ -60,6 +60,12 @@ namespace ChugHaul.Core
             return Maintenance.GetMonthlyMaintenance();
         }
 
+        /// <summary>What this line costs a month, terrain included, whether it is bought yet or not.</summary>
+        public int GetLineMaintenance(Line line)
+        {
+            return Maintenance.GetLineMaintenance(line);
+        }
+
         /// <summary>What a train could load at this node right now.</summary>
         public IReadOnlyList<OfferItem> GetOffer(Node node)
         {

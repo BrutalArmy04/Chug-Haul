@@ -146,6 +146,37 @@ namespace ChugHaul.Core.Tests
         }
 
         [Test]
+        public void GetLineMaintenance_IsKnownBeforeTheLineIsBought()
+        {
+            Build(1000);
+            Line line = network.GetLine(1);
+
+            Assert.That(line.IsActive, Is.False);
+            Assert.That(economy.GetLineMaintenance(line), Is.EqualTo(10));
+            Assert.That(economy.GetMonthlyMaintenance(), Is.Zero); // only bought lines are charged
+        }
+
+        [Test]
+        public void GetLineMaintenance_IsWhatBuyingTheLineAddsToTheMonth()
+        {
+            Build(1000);
+            Line line = network.GetLine(1);
+            int before = economy.GetMonthlyMaintenance();
+
+            economy.TryBuyLine(1);
+
+            Assert.That(economy.GetMonthlyMaintenance() - before, Is.EqualTo(economy.GetLineMaintenance(line)));
+        }
+
+        [Test]
+        public void GetLineMaintenance_NullLine_Throws()
+        {
+            Build(1000);
+
+            Assert.Throws<System.ArgumentNullException>(() => economy.GetLineMaintenance(null));
+        }
+
+        [Test]
         public void Maintenance_IsChargedEveryMonth_EvenInDebt()
         {
             Build(100);
@@ -196,6 +227,26 @@ namespace ChugHaul.Core.Tests
                 new EconomyConfig { LineMaintenancePerUnit = 1f });
             eco.TryBuyLine(1);
             return eco.GetMonthlyMaintenance();
+        }
+
+        [Test]
+        public void GetLineMaintenance_IncludesTheTerrain_LikeTheMonthlyBill()
+        {
+            Assert.That(LineMaintenanceOf(0, 0, false), Is.EqualTo(MonthlyCostOfOneLine(0, 0, false)));
+            Assert.That(LineMaintenanceOf(0, 3, false), Is.EqualTo(MonthlyCostOfOneLine(0, 3, false)));
+            Assert.That(LineMaintenanceOf(0, 0, true), Is.EqualTo(MonthlyCostOfOneLine(0, 0, true)));
+            Assert.That(LineMaintenanceOf(0, 3, false), Is.GreaterThan(LineMaintenanceOf(0, 0, false)));
+        }
+
+        // The same line as MonthlyCostOfOneLine, but asked before it is bought.
+        private static int LineMaintenanceOf(int altA, int altB, bool water)
+        {
+            var a = new Node(1, "A", 0f, 0f, altitude: altA);
+            var b = new Node(2, "B", 10f, 0f, altitude: altB);
+            var line = new Line(1, new[] { a, b }, 10, new[] { water });
+            var eco = new Economy(new GameState(1000), new Network(new[] { a, b }, new[] { line }),
+                new EconomyConfig { LineMaintenancePerUnit = 1f });
+            return eco.GetLineMaintenance(line);
         }
 
         [Test]
