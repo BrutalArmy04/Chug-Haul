@@ -121,18 +121,21 @@ namespace ChugHaul.View
             hasLast = true;
         }
 
-        // Called from the bootstrap with SelectionController.PurchaseAttempted
+        // Called from the bootstrap with BuyPrompt.PurchaseAttempted. A purchase that went through
+        // needs no message: the prompt moves on and the coin popup shows what was paid.
         public void ShowPurchaseResult(int lineId, BuyResult result)
         {
             string msg = result switch
             {
-                BuyResult.Ok => "Line bought!",
+                BuyResult.Ok => null,
                 BuyResult.NotEnoughCoins => "Not enough coins",
-                BuyResult.AlreadyActive => "Already active",
+                BuyResult.AlreadyActive => "This line is already bought",
+                BuyResult.LineNotActive => "Buy the line first",
+                BuyResult.AlreadyHasTrain => "This line already has a train",
                 BuyResult.InDebt => "In debt: no purchases until coins are above zero",
                 _ => result.ToString()
             };
-            ShowMessage(msg);
+            if (msg != null) ShowMessage(msg);
         }
 
         // Called from the bootstrap with StationPanel.DispatchAttempted. A departing train needs no message.
