@@ -107,19 +107,19 @@ namespace ChugHaul.View
             if (!line.IsActive)
             {
                 text.AppendLine($"Price: {economy.GetLinePrice(line)} coins");
-                // TODO (Core query GetLineMaintenance): show what this line adds to the monthly bill:
-                // text.AppendLine($"Maintenance: {economy.GetLineMaintenance(line)} coins / month");
+                text.AppendLine($"Maintenance: {economy.GetLineMaintenance(line)} coins / month");
                 ShowBuyButton("Buy line");
             }
             else if (train == null)
             {
-                // TODO (Core query GetLineMaintenance): the line's own monthly cost goes here too.
+                text.AppendLine($"Line maintenance: {economy.GetLineMaintenance(line)} coins / month");
                 text.AppendLine($"Train: {config.TrainPrice} coins, then {config.TrainMaintenance} coins / month");
                 text.AppendLine("A train may take you below 0 coins. While you're below 0, nothing else can be bought.");
                 ShowBuyButton("Buy train");
             }
             else
             {
+                text.AppendLine($"Line maintenance: {economy.GetLineMaintenance(line)} coins / month");
                 text.AppendLine(TrainText(train));
                 buyButton.gameObject.SetActive(false);
             }
