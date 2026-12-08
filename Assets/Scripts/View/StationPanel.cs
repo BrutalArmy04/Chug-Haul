@@ -26,6 +26,14 @@ namespace ChugHaul.View
         [Header("Wagons")]
         [SerializeField] Transform rowsParent;
         [SerializeField] WagonRow rowTemplate;          // inactive child
+        [SerializeField] CargoIcon[] cargoIcons;        // the icon shown on each cargo's row
+
+        [Serializable]
+        struct CargoIcon
+        {
+            public string cargo; // CargoType.Name, e.g. "Grain"
+            public Sprite icon;
+        }
 
         [Header("Summary")]
         [SerializeField] TMP_Text summaryText;
@@ -169,7 +177,7 @@ namespace ChugHaul.View
                 WagonRow row = Instantiate(rowTemplate, rowsParent);
                 row.gameObject.SetActive(true);
                 CargoType cargo = item.Cargo;
-                row.Bind(cargo.Name, () => Change(cargo, -1), () => Change(cargo, +1));
+                row.Bind(cargo.Name, IconFor(cargo), () => Change(cargo, -1), () => Change(cargo, +1));
                 rows.Add(row);
             }
 
@@ -187,6 +195,14 @@ namespace ChugHaul.View
             else chosen[cargo] = n;
 
             RefreshPreview();
+        }
+
+        Sprite IconFor(CargoType cargo)
+        {
+            if (cargoIcons == null) return null;
+            foreach (CargoIcon entry in cargoIcons)
+                if (entry.cargo == cargo.Name) return entry.icon;
+            return null;
         }
 
         // Within the stock this stop offers and the train's capacity (both from Core).
