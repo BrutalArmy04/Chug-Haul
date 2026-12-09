@@ -51,7 +51,7 @@ namespace ChugHaul.Core
             foreach (Line line in network.Lines)
             {
                 if (line.IsActive)
-                    total += LineCost(line);
+                    total += (int)Math.Round(LineCost(line)); // rounds per line, not total, to match the buy prompt maintenance display
             }
 
             return (int)Math.Round(total);

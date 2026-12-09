@@ -169,6 +169,31 @@ namespace ChugHaul.Core.Tests
         }
 
         [Test]
+        public void MonthlyBill_IsTheSumOfTheLinesMaintenance_EvenWithFractions()
+        {
+            // Two 10-unit lines at 1.04 per unit: 10.4 each before rounding. The buy prompt shows 10
+            // for each, so the month must charge 20, not Round(20.8) = 21.
+            var a = new Node(1, "A", 0f, 0f);
+            var b = new Node(2, "B", 10f, 0f);
+            var e = new Node(3, "E", 0f, 20f);
+            var f = new Node(4, "F", 10f, 20f);
+            var first = new Line(1, new[] { a, b }, 10);
+            var second = new Line(2, new[] { e, f }, 10);
+            var eco = new Economy(new GameState(1000),
+                new Network(new[] { a, b, e, f }, new[] { first, second }),
+                new EconomyConfig { LineMaintenancePerUnit = 1.04f });
+
+            eco.TryBuyLine(1);
+            int afterFirst = eco.GetMonthlyMaintenance();
+            eco.TryBuyLine(2);
+
+            Assert.That(eco.GetLineMaintenance(first), Is.EqualTo(10));
+            Assert.That(afterFirst, Is.EqualTo(eco.GetLineMaintenance(first)));
+            Assert.That(eco.GetMonthlyMaintenance() - afterFirst, Is.EqualTo(eco.GetLineMaintenance(second)));
+            Assert.That(eco.GetMonthlyMaintenance(), Is.EqualTo(20));
+        }
+
+        [Test]
         public void GetLineMaintenance_NullLine_Throws()
         {
             Build(1000);
