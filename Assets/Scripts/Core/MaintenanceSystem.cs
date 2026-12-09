@@ -51,10 +51,26 @@ namespace ChugHaul.Core
             foreach (Line line in network.Lines)
             {
                 if (line.IsActive)
-                    total += config.LineMaintenancePerUnit * line.Length * terrain.CostFactor(line);
+                    total += (int)Math.Round(LineCost(line)); // rounds per line, not total, to match the buy prompt maintenance display
             }
 
             return (int)Math.Round(total);
+        }
+
+        /// <summary>
+        /// What this one line costs a month, terrain included, whether it is bought yet or not
+        /// (the buy prompt shows it before buying). Rounded like the monthly bill.
+        /// </summary>
+        public int GetLineMaintenance(Line line)
+        {
+            if (line == null) throw new ArgumentNullException(nameof(line));
+            return (int)Math.Round(LineCost(line));
+        }
+
+        // The one formula for a line's monthly cost, used by both of the above.
+        private float LineCost(Line line)
+        {
+            return config.LineMaintenancePerUnit * line.Length * terrain.CostFactor(line);
         }
 
         /// <summary>Advances by dt seconds. A large dt ends every month it crosses, in order.</summary>

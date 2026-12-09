@@ -18,6 +18,7 @@ namespace ChugHaul.View
         [SerializeField] CoinHud hud;
         [SerializeField] StationPanel stationPanel; // instance of Prefabs/UI/StationPanel under the HUD canvas
         [SerializeField] NodePanel nodePanel;       // instance of Prefabs/UI/NodePanel under the HUD canvas
+        [SerializeField] BuyPrompt buyPrompt;       // instance of Prefabs/UI/BuyPrompt under the HUD canvas
         GameState state;
         Network network;
         EconomyConfig config; // shared with the panels, which show capacities and prices from it
@@ -54,15 +55,16 @@ namespace ChugHaul.View
             economy.TrainDeparted += OnTestDeparted;  // TEMPORARY test
             economy.TrainArrived += OnTestArrived;    // TEMPORARY test
 
-            selection.Init(economy);
-
             hud.Init(state, economy);
-            selection.PurchaseAttempted += hud.ShowPurchaseResult;
 
+            buyPrompt.Init(economy, config);
+            buyPrompt.PurchaseAttempted += hud.ShowPurchaseResult;
             stationPanel.Init(economy);
             stationPanel.DispatchAttempted += hud.ShowDispatchResult;
             nodePanel.Init(economy, config); // before the first Tick, so it sees every stall
             selection.SelectionChanged += OnSelectionChanged;
+            buyPrompt.Dismissed += selection.ClearSelection;    // closing a panel deselects its line or train
+            stationPanel.Dismissed += selection.ClearSelection;
 
             // The only Tick caller. Added last, so the first Tick runs on a fully set-up scene.
             gameObject.AddComponent<SimulationDriver>().Init(economy);
@@ -84,9 +86,9 @@ namespace ChugHaul.View
             Destroy(go);
         }
 
-        // Clicking a waiting train opens its orders, clicking a city or industry opens its info;
-        // any other click closes them. (Several trains can wait at one station, so a station
-        // click shows the node, not a train.)
+        // Clicking a waiting train opens its orders, a city or industry its info, a line its buy
+        // prompt; any other click closes them. (Several trains can wait at one station, so a
+        // station click shows the node, not a train.)
         void OnSelectionChanged(SelectableView selected)
         {
             Train train = selected is TrainView trainView ? economy.GetTrain(trainView.Id) : null;
@@ -96,10 +98,14 @@ namespace ChugHaul.View
             Node node = selected is NodeView nodeView ? network.GetNode(nodeView.Id) : null;
             if (node != null) nodePanel.Open(node);
             else nodePanel.Close();
+
+            Line line = selected is LineView lineView ? network.GetLine(lineView.Id) : null;
+            if (line != null) buyPrompt.Open(line);
+            else buyPrompt.Close();
         }
 
-        // ---- TEMPORARY test keys. Remove before the PR: the buy prompt replaces them. ----
-        // M: +500 coins.   B: buy every line.   T: buy a train on every bought line that has none.
+        // ---- TEMPORARY test keys: sandbox only (Stefan's GameBootstrap won't have them). ----
+        // M: +500 coins.
         // F: cap the frame rate at 30 / 144 FPS. Every trip logs how long it took.
         // X: game speed 1x / 5x (production takes 20 s a unit).
         readonly Dictionary<Train, float> testDepartures = new Dictionary<Train, float>();
@@ -120,29 +126,11 @@ namespace ChugHaul.View
             if (keyboard.mKey.wasPressedThisFrame)
                 state.Earn(500);
 
-            if (keyboard.bKey.wasPressedThisFrame)
-            {
-                foreach (Line line in network.Lines)
-                {
-                    if (!line.IsActive)
-                        Debug.Log($"[test] Line {line.Id}: buy line -> {economy.TryBuyLine(line.Id)}");
-                }
-            }
-
             if (keyboard.fKey.wasPressedThisFrame)
                 Application.targetFrameRate = Application.targetFrameRate == 30 ? 144 : 30;
 
             if (keyboard.xKey.wasPressedThisFrame)
                 Time.timeScale = Time.timeScale > 1f ? 1f : 5f;
-
-            if (keyboard.tKey.wasPressedThisFrame)
-            {
-                foreach (Line line in network.Lines)
-                {
-                    if (line.IsActive && economy.GetTrain(line.Id) == null)
-                        Debug.Log($"[test] Line {line.Id}: buy train -> {economy.TryBuyTrain(line.Id)}");
-                }
-            }
         }
         // ---- end of TEMPORARY test keys ----
 
@@ -159,9 +147,11 @@ namespace ChugHaul.View
             Time.timeScale = 1f;                          // TEMPORARY test (X key)
             if (selection != null)
             {
-                selection.PurchaseAttempted -= hud.ShowPurchaseResult;
                 selection.SelectionChanged -= OnSelectionChanged;
+                if (buyPrompt != null) buyPrompt.Dismissed -= selection.ClearSelection;
+                if (stationPanel != null) stationPanel.Dismissed -= selection.ClearSelection;
             }
+            if (buyPrompt != null) buyPrompt.PurchaseAttempted -= hud.ShowPurchaseResult;
             if (stationPanel != null) stationPanel.DispatchAttempted -= hud.ShowDispatchResult;
         }
     }

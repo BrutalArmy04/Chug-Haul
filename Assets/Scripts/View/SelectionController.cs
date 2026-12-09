@@ -2,7 +2,6 @@ using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using ChugHaul.Core;
 
 namespace ChugHaul.View
 {
@@ -12,13 +11,9 @@ namespace ChugHaul.View
         [SerializeField] LayerMask selectableMask;
         [SerializeField] float maxDistance = 500f;
 
-        Economy economy;
         SelectableView hovered, selected;
 
         public event Action<SelectableView> SelectionChanged;
-        public event Action<int, BuyResult> PurchaseAttempted;
-
-        public void Init(Economy economy) { this.economy = economy; }
 
         void Awake() { if (cam == null) cam = Camera.main; }
 
@@ -71,18 +66,17 @@ namespace ChugHaul.View
             if (selected != null) selected.SetSelected(false);
             selected = target;
             if (selected != null) selected.SetSelected(true);
-            SelectionChanged?.Invoke(selected);
+            SelectionChanged?.Invoke(selected); // what a click opens (panels, buy prompt) is decided by its listeners
+        }
 
-            if (target is LineView line && economy != null)
-            {
-                BuyResult result = economy.TryBuyLine(line.Id);   // View asks, Core decides
-                // Debug.Log($"Line {line.Id}: {result}");
-                PurchaseAttempted?.Invoke(line.Id, result);
-            }
-            //else if (target is NodeView node)
-            //{
-            //    Debug.Log($"Selected city {node.Id}");
-            //}
+        // Deselects whatever is selected, as a click on empty ground would. Used when the player
+        // dismisses a panel (Esc or its close button), so nothing stays highlighted.
+        public void ClearSelection()
+        {
+            if (selected == null) return;
+            selected.SetSelected(false);
+            selected = null;
+            SelectionChanged?.Invoke(null);
         }
     }
 }

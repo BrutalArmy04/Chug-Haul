@@ -8,8 +8,9 @@ namespace ChugHaul.View
     // it makes, its animations running while it works, and everything stopped with a "!" marker
     // while it is stalled. Driven only by Core events.
     //
-    // Contract with the art: while working, every ParticleSystem in the prefab plays and every
-    // Animator with a bool parameter "Working" gets it set to true. Stalled: false, particles stop.
+    // Contract with the art: a prefab with an IndustryWorkAnimation is switched with its Play()/Stop(),
+    // and it decides what moves. Art without one: every ParticleSystem plays while working, and every
+    // Animator with a bool parameter "Working" gets it set; stalled stops them.
     public class ProductionFeedback : MonoBehaviour
     {
         public enum Source { Industry, Factory }
@@ -78,15 +79,28 @@ namespace ChugHaul.View
 
         void SetWorking(bool working)
         {
-            foreach (ParticleSystem particles in GetComponentsInChildren<ParticleSystem>())
-            {
-                if (working) particles.Play();
-                else particles.Stop(true, ParticleSystemStopBehavior.StopEmitting);
-            }
+            IndustryWorkAnimation[] switches = GetComponentsInChildren<IndustryWorkAnimation>();
 
-            foreach (Animator animator in GetComponentsInChildren<Animator>())
+            if (switches.Length > 0)
             {
-                if (HasBool(animator, WorkingParam)) animator.SetBool(WorkingParam, working);
+                foreach (IndustryWorkAnimation animation in switches)
+                {
+                    if (working) animation.Play();
+                    else animation.Stop();
+                }
+            }
+            else
+            {
+                foreach (ParticleSystem particles in GetComponentsInChildren<ParticleSystem>())
+                {
+                    if (working) particles.Play();
+                    else particles.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+                }
+
+                foreach (Animator animator in GetComponentsInChildren<Animator>())
+                {
+                    if (HasBool(animator, WorkingParam)) animator.SetBool(WorkingParam, working);
+                }
             }
 
             if (stalledMarker != null) stalledMarker.SetActive(!working);

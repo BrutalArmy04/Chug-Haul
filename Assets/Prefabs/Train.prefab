@@ -76,6 +76,12 @@ MonoBehaviour:
   - cargo: Ore
     prefab: {fileID: 1332394312380379554, guid: 5691bec8c06ec2c44bf90257c28e94e7, type: 3}
   - cargo: Passengers
+    prefab: {fileID: 6316013325410130689, guid: 422a68901bccceb4e9fd7642c8be4c7e, type: 3}
+  - cargo: Grain
+    prefab: {fileID: 5159358939809079291, guid: 07d505dd9885aa546848aed716afb125, type: 3}
+  - cargo: Food
+    prefab: {fileID: 2733277532336295750, guid: 3ac888475cabd1a43b24a2c5f9c6bbc3, type: 3}
+  - cargo: Mail
     prefab: {fileID: 6316013325410130689, guid: f7685f5c842f77348928bdbbb227eca4, type: 3}
   fallbackPrefab: {fileID: 4702321723637601171, guid: c04125b5e3088174c8c750813a206745, type: 3}
   locomotiveRear: 0

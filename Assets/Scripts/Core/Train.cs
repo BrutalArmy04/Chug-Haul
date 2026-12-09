@@ -19,15 +19,18 @@ namespace ChugHaul.Core
         public int Capacity { get; }
 
         /// <summary>Locomotive mass plus the mass of every wagon currently loaded.</summary>
-        public int TotalMass
+        public int TotalMass => MassWith(Cargo);
+
+        /// <summary>
+        /// What the train would weigh with this load on board: locomotive plus every wagon.
+        /// For a load not loaded yet (the station panel shows it while the player picks wagons).
+        /// </summary>
+        public int MassWith(Cargo load)
         {
-            get
-            {
-                int mass = locomotiveMass;
-                foreach (CargoType wagon in Cargo)
-                    mass += wagon.WagonMass;
-                return mass;
-            }
+            int mass = locomotiveMass;
+            foreach (CargoType wagon in load ?? Cargo.Empty)
+                mass += wagon.WagonMass;
+            return mass;
         }
 
         internal Train(Line line, int capacity, int locomotiveMass)

@@ -26,6 +26,14 @@ namespace ChugHaul.View
         [Header("Wagons")]
         [SerializeField] Transform rowsParent;
         [SerializeField] WagonRow rowTemplate;          // inactive child
+        [SerializeField] CargoIcon[] cargoIcons;        // the icon shown on each cargo's row
+
+        [Serializable]
+        struct CargoIcon
+        {
+            public string cargo; // CargoType.Name, e.g. "Grain"
+            public Sprite icon;
+        }
 
         [Header("Summary")]
         [SerializeField] TMP_Text summaryText;
@@ -34,6 +42,11 @@ namespace ChugHaul.View
 
         // Raised after every Go, so the HUD can explain a refusal.
         public event Action<DispatchResult> DispatchAttempted;
+
+        // Raised when the player closes the panel (Esc or ×) or sends the train off, so the train can
+        // be deselected. Not raised by Close() itself, which the bootstrap calls when something else
+        // gets selected.
+        public event Action Dismissed;
 
         Economy economy;
         Train train;
@@ -46,7 +59,7 @@ namespace ChugHaul.View
         public void Init(Economy economy)
         {
             this.economy = economy;
-            closeButton.onClick.AddListener(Close);
+            closeButton.onClick.AddListener(Dismiss);
             goButton.onClick.AddListener(Go);
             gameObject.SetActive(false);
         }
@@ -67,6 +80,12 @@ namespace ChugHaul.View
         {
             gameObject.SetActive(false); // OnDisable unsubscribes
             train = null;
+        }
+
+        void Dismiss()
+        {
+            Close();
+            Dismissed?.Invoke();
         }
 
         void OnEnable()
@@ -91,7 +110,7 @@ namespace ChugHaul.View
         {
             var keyboard = Keyboard.current;
             if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
-                Close();
+                Dismiss();
         }
 
         // ---- Core events while open ----
@@ -108,9 +127,10 @@ namespace ChugHaul.View
             if (train != null && node == destination) RefreshPreview();
         }
 
+        // Sent off: the panel's job is done, the same as if the player had closed it.
         void OnTrainDeparted(Train departed)
         {
-            if (departed == train) Close();
+            if (departed == train) Dismiss();
         }
 
         void OnTrainRepossessed(Train repossessed)
@@ -169,7 +189,7 @@ namespace ChugHaul.View
                 WagonRow row = Instantiate(rowTemplate, rowsParent);
                 row.gameObject.SetActive(true);
                 CargoType cargo = item.Cargo;
-                row.Bind(cargo.Name, () => Change(cargo, -1), () => Change(cargo, +1));
+                row.Bind(cargo.Name, IconFor(cargo), () => Change(cargo, -1), () => Change(cargo, +1));
                 rows.Add(row);
             }
 
@@ -187,6 +207,14 @@ namespace ChugHaul.View
             else chosen[cargo] = n;
 
             RefreshPreview();
+        }
+
+        Sprite IconFor(CargoType cargo)
+        {
+            if (cargoIcons == null) return null;
+            foreach (CargoIcon entry in cargoIcons)
+                if (entry.cargo == cargo.Name) return entry.icon;
+            return null;
         }
 
         // Within the stock this stop offers and the train's capacity (both from Core).
@@ -235,7 +263,8 @@ namespace ChugHaul.View
 
             string stock = offer.Count == 0 ? "Nothing in stock here. " : "";
             string money = preview != null ? $"Earns +{preview.Total}" : "Pick a destination";
-            summaryText.text = $"{stock}{load.Count} / {train.Capacity} wagons   {money}";
+            // Mass from Core: heavier trains climb hills more slowly.
+            summaryText.text = $"{stock}{load.Count} / {train.Capacity} wagons   Mass {train.MassWith(load)}   {money}";
 
             goButton.interactable = destination != null;
         }
