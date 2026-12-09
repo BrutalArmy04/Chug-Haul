@@ -43,7 +43,7 @@ GameObject:
   - component: {fileID: 6090402954423190575}
   - component: {fileID: 8878951690906716260}
   m_Layer: 0
-  m_Name: Industry_Sawmill
+  m_Name: Industry_Forest
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
