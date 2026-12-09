@@ -68,5 +68,15 @@ namespace ChugHaul.View
             if (selected != null) selected.SetSelected(true);
             SelectionChanged?.Invoke(selected); // what a click opens (panels, buy prompt) is decided by its listeners
         }
+
+        // Deselects whatever is selected, as a click on empty ground would. Used when the player
+        // dismisses a panel (Esc or its close button), so nothing stays highlighted.
+        public void ClearSelection()
+        {
+            if (selected == null) return;
+            selected.SetSelected(false);
+            selected = null;
+            SelectionChanged?.Invoke(null);
+        }
     }
 }

@@ -26,6 +26,10 @@ namespace ChugHaul.View
         // Raised after every purchase attempt, so the HUD can explain a refusal.
         public event Action<int, BuyResult> PurchaseAttempted;
 
+        // Raised only when the player closes the prompt (Esc or Close), so the line can be deselected.
+        // Not raised by Close() itself, which the bootstrap calls when something else gets selected.
+        public event Action Dismissed;
+
         Economy economy;
         EconomyConfig config;
         Line line;
@@ -35,7 +39,7 @@ namespace ChugHaul.View
             this.economy = economy;
             this.config = config;
             buyButton.onClick.AddListener(Buy);
-            closeButton.onClick.AddListener(Close);
+            closeButton.onClick.AddListener(Dismiss);
             gameObject.SetActive(false);
         }
 
@@ -50,6 +54,12 @@ namespace ChugHaul.View
         {
             gameObject.SetActive(false); // OnDisable unsubscribes
             line = null;
+        }
+
+        void Dismiss()
+        {
+            Close();
+            Dismissed?.Invoke();
         }
 
         void OnEnable()
@@ -76,7 +86,7 @@ namespace ChugHaul.View
         {
             var keyboard = Keyboard.current;
             if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
-                Close();
+                Dismiss();
         }
 
         void OnLineChanged(Line changed) { if (line != null && changed == line) Refresh(); }

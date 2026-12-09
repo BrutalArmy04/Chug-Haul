@@ -43,6 +43,11 @@ namespace ChugHaul.View
         // Raised after every Go, so the HUD can explain a refusal.
         public event Action<DispatchResult> DispatchAttempted;
 
+        // Raised when the player closes the panel (Esc or ×) or sends the train off, so the train can
+        // be deselected. Not raised by Close() itself, which the bootstrap calls when something else
+        // gets selected.
+        public event Action Dismissed;
+
         Economy economy;
         Train train;
         Node destination;
@@ -54,7 +59,7 @@ namespace ChugHaul.View
         public void Init(Economy economy)
         {
             this.economy = economy;
-            closeButton.onClick.AddListener(Close);
+            closeButton.onClick.AddListener(Dismiss);
             goButton.onClick.AddListener(Go);
             gameObject.SetActive(false);
         }
@@ -75,6 +80,12 @@ namespace ChugHaul.View
         {
             gameObject.SetActive(false); // OnDisable unsubscribes
             train = null;
+        }
+
+        void Dismiss()
+        {
+            Close();
+            Dismissed?.Invoke();
         }
 
         void OnEnable()
@@ -99,7 +110,7 @@ namespace ChugHaul.View
         {
             var keyboard = Keyboard.current;
             if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
-                Close();
+                Dismiss();
         }
 
         // ---- Core events while open ----
@@ -116,9 +127,10 @@ namespace ChugHaul.View
             if (train != null && node == destination) RefreshPreview();
         }
 
+        // Sent off: the panel's job is done, the same as if the player had closed it.
         void OnTrainDeparted(Train departed)
         {
-            if (departed == train) Close();
+            if (departed == train) Dismiss();
         }
 
         void OnTrainRepossessed(Train repossessed)

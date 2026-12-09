@@ -63,6 +63,8 @@ namespace ChugHaul.View
             stationPanel.DispatchAttempted += hud.ShowDispatchResult;
             nodePanel.Init(economy, config); // before the first Tick, so it sees every stall
             selection.SelectionChanged += OnSelectionChanged;
+            buyPrompt.Dismissed += selection.ClearSelection;    // closing a panel deselects its line or train
+            stationPanel.Dismissed += selection.ClearSelection;
 
             // The only Tick caller. Added last, so the first Tick runs on a fully set-up scene.
             gameObject.AddComponent<SimulationDriver>().Init(economy);
@@ -143,7 +145,12 @@ namespace ChugHaul.View
                 economy.TrainArrived -= OnTestArrived;    // TEMPORARY test
             }
             Time.timeScale = 1f;                          // TEMPORARY test (X key)
-            if (selection != null) selection.SelectionChanged -= OnSelectionChanged;
+            if (selection != null)
+            {
+                selection.SelectionChanged -= OnSelectionChanged;
+                if (buyPrompt != null) buyPrompt.Dismissed -= selection.ClearSelection;
+                if (stationPanel != null) stationPanel.Dismissed -= selection.ClearSelection;
+            }
             if (buyPrompt != null) buyPrompt.PurchaseAttempted -= hud.ShowPurchaseResult;
             if (stationPanel != null) stationPanel.DispatchAttempted -= hud.ShowDispatchResult;
         }
