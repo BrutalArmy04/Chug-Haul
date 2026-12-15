@@ -13,7 +13,6 @@ namespace ChugHaul.View
         [SerializeField] GameObject trainPrefab;
         [SerializeField] Transform trainsParent; // empty "Trains" object in the scene
         [SerializeField] SelectionController selection;
-        [SerializeField] int startCoins = 100;
         [SerializeField] float endPadding = 2f; // how far before a stop's centre trains halt
         [SerializeField] CoinHud hud;
         [SerializeField] StationPanel stationPanel; // instance of Prefabs/UI/StationPanel under the HUD canvas
@@ -30,9 +29,9 @@ namespace ChugHaul.View
 
         void Start()
         {
-            state = new GameState(startCoins);
-            network = TestMap.Create();
             config = new EconomyConfig();
+            state = new GameState(config.StartingCoins);
+            network = TestMap.Create();
             economy = new Economy(state, network, config);
 
             // Before the first Tick: the production feedback must see the first stall events.
@@ -107,7 +106,7 @@ namespace ChugHaul.View
         // ---- TEMPORARY test keys: sandbox only (Stefan's GameBootstrap won't have them). ----
         // M: +500 coins.
         // F: cap the frame rate at 30 / 144 FPS. Every trip logs how long it took.
-        // X: game speed 1x / 5x (production takes 20 s a unit).
+        // X: game speed 1x / 5x (production takes 10 s a unit).
         readonly Dictionary<Train, float> testDepartures = new Dictionary<Train, float>();
 
         void OnTestDeparted(Train train) => testDepartures[train] = Time.time;

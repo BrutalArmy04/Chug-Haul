@@ -32,7 +32,7 @@ namespace ChugHaul.Core.Tests
                 demands: new[] { mail });
 
             network = new Network(new[] { city, farm }, new Line[0]);
-            config = new EconomyConfig();
+            config = new EconomyConfig { CityConsumeInterval = 45f };
             demand = new DemandSystem(network, config);
         }
 
