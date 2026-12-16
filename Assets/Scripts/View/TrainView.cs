@@ -46,6 +46,30 @@ namespace ChugHaul.View
             this.economy = economy;
             this.train = train;
             this.stopPadding = stopPadding;
+            StandOnLine();
+
+            if (waitingMarker != null)
+                markerRest = waitingMarker.transform.localPosition;
+
+            economy.TrainDeparted += OnTrainDeparted;
+            economy.TrainMoved += OnTrainMoved;
+            RefreshMarker();
+        }
+
+        void OnDestroy()
+        {
+            if (economy == null) return;
+            economy.TrainDeparted -= OnTrainDeparted;
+            economy.TrainMoved -= OnTrainMoved;
+        }
+
+        void OnTrainMoved(Train moved, Line from)
+        {
+            if (moved == train) StandOnLine();
+        }
+
+        void StandOnLine()
+        {
             Id = train.Line.Id;
 
             // Stand as if the train had just arrived at its stop from a neighbouring stop.
@@ -56,17 +80,6 @@ namespace ChugHaul.View
             transform.position = StopPoint(train.CurrentStop, cameFrom);
             FaceAfterArrival(train.CurrentStop, cameFrom);
             transform.rotation = Quaternion.LookRotation(desiredDir);
-
-            if (waitingMarker != null)
-                markerRest = waitingMarker.transform.localPosition;
-
-            economy.TrainDeparted += OnTrainDeparted;
-            RefreshMarker();
-        }
-
-        void OnDestroy()
-        {
-            if (economy != null) economy.TrainDeparted -= OnTrainDeparted;
         }
 
         void OnTrainDeparted(Train departed)

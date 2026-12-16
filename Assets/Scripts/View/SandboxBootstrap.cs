@@ -51,6 +51,7 @@ namespace ChugHaul.View
             economy.LineActivated += onLineActivated;
             economy.TrainBought += SpawnTrain;
             economy.TrainRepossessed += RemoveTrain;
+            economy.TrainMoved += RenameTrain;
             economy.TrainDeparted += OnTestDeparted;  // TEMPORARY test
             economy.TrainArrived += OnTestArrived;    // TEMPORARY test
 
@@ -60,6 +61,7 @@ namespace ChugHaul.View
             buyPrompt.PurchaseAttempted += hud.ShowPurchaseResult;
             stationPanel.Init(economy);
             stationPanel.DispatchAttempted += hud.ShowDispatchResult;
+            stationPanel.MoveAttempted += hud.ShowMoveResult;
             nodePanel.Init(economy, config); // before the first Tick, so it sees every stall
             selection.SelectionChanged += OnSelectionChanged;
             buyPrompt.Dismissed += selection.ClearSelection;    // closing a panel deselects its line or train
@@ -83,6 +85,11 @@ namespace ChugHaul.View
             if (!trainViews.TryGetValue(train, out GameObject go)) return;
             trainViews.Remove(train);
             Destroy(go);
+        }
+
+        void RenameTrain(Train train, Line from)
+        {
+            if (trainViews.TryGetValue(train, out GameObject go)) go.name = $"Train_{train.Line.Id}";
         }
 
         // Clicking a waiting train opens its orders, a city or industry its info, a line its buy
@@ -140,6 +147,7 @@ namespace ChugHaul.View
                 economy.LineActivated -= onLineActivated;
                 economy.TrainBought -= SpawnTrain;
                 economy.TrainRepossessed -= RemoveTrain;
+                economy.TrainMoved -= RenameTrain;
                 economy.TrainDeparted -= OnTestDeparted;  // TEMPORARY test
                 economy.TrainArrived -= OnTestArrived;    // TEMPORARY test
             }
@@ -151,7 +159,11 @@ namespace ChugHaul.View
                 if (stationPanel != null) stationPanel.Dismissed -= selection.ClearSelection;
             }
             if (buyPrompt != null) buyPrompt.PurchaseAttempted -= hud.ShowPurchaseResult;
-            if (stationPanel != null) stationPanel.DispatchAttempted -= hud.ShowDispatchResult;
+            if (stationPanel != null)
+            {
+                stationPanel.DispatchAttempted -= hud.ShowDispatchResult;
+                stationPanel.MoveAttempted -= hud.ShowMoveResult;
+            }
         }
     }
 }

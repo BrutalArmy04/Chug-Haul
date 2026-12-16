@@ -16,6 +16,7 @@ namespace ChugHaul.Core
         public event Action<Train, DeliveryResult> TrainArrived;
         public event Action<int> MaintenanceCharged;
         public event Action<Train> TrainRepossessed;
+        public event Action<Train, Line> TrainMoved;
 
         public Economy(GameState gameState, Network network, EconomyConfig config = null)
         {
@@ -157,6 +158,65 @@ namespace ChugHaul.Core
             TrainBought?.Invoke(train);
 
             return BuyResult.Ok;
+        }
+
+        public IReadOnlyList<Line> GetMoveTargets(int fromLineId)
+        {
+            Line from = RequireLine(fromLineId);
+            var targets = new List<Line>();
+
+            foreach (Line line in network.Lines)
+            {
+                if (CheckMove(from, line) == MoveResult.Ok)
+                    targets.Add(line);
+            }
+
+            return targets.AsReadOnly();
+        }
+
+        public MoveResult TryMoveTrain(int fromLineId, int toLineId)
+        {
+            Line from = RequireLine(fromLineId);
+            Line to = RequireLine(toLineId);
+
+            MoveResult result = CheckMove(from, to);
+            if (result != MoveResult.Ok)
+                return result;
+
+            Train train = trains[fromLineId];
+            trains.Remove(fromLineId);
+            trains.Add(toLineId, train);
+            train.Line = to;
+
+            TrainMoved?.Invoke(train, from);
+
+            return MoveResult.Ok;
+        }
+
+        private MoveResult CheckMove(Line from, Line to)
+        {
+            if (!trains.TryGetValue(from.Id, out Train train))
+                return MoveResult.NoTrain;
+
+            if (ReferenceEquals(from, to))
+                return MoveResult.SameLine;
+
+            if (train.State != TrainState.AtStop)
+                return MoveResult.NotAtStop;
+
+            if (train.Cargo.Count > 0)
+                return MoveResult.NotEmpty;
+
+            if (!to.Contains(train.CurrentStop))
+                return MoveResult.NotOnTargetLine;
+
+            if (!to.IsActive)
+                return MoveResult.TargetNotActive;
+
+            if (trains.ContainsKey(to.Id))
+                return MoveResult.TargetHasTrain;
+
+            return MoveResult.Ok;
         }
 
         /// <summary>
