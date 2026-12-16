@@ -39,6 +39,8 @@ namespace ChugHaul.Core
             Maintenance.TrainRepossessed += train => TrainRepossessed?.Invoke(train);
         }
 
+        public EconomyConfig Config => config;
+
         /// <summary>Every cargo kind in the game.</summary>
         public CargoCatalog Cargos { get; }
 

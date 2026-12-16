@@ -36,7 +36,7 @@ namespace ChugHaul.Core.Tests
             plainCity = new Node(2, "City", 5, 0, demands: new[] { wood });
 
             network = new Network(new[] { town, plainCity }, new Line[0]);
-            config = new EconomyConfig();
+            config = new EconomyConfig { FactoryInterval = 30f };
             demand = new DemandSystem(network, config);
             depot = new DepotSystem(network, catalog, config);
             factories = new FactorySystem(network, demand, depot, config);

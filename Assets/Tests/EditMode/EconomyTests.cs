@@ -619,7 +619,7 @@ namespace ChugHaul.Core.Tests
         // and does not want ore. One active line with a train, at the farm.
         private static Scene BuildScene(EconomyConfig cfg = null)
         {
-            cfg = cfg ?? new EconomyConfig();
+            cfg = cfg ?? new EconomyConfig { PriceBySlots = new[] { 0f, 0.5f, 0.75f, 1f, 1.25f, 1.5f } };
             var catalog = new CargoCatalog(cfg.Cargos);
             CargoType food = catalog.GetByName("Food");
             CargoType ore = catalog.GetByName("Ore");
@@ -778,7 +778,11 @@ namespace ChugHaul.Core.Tests
         [Test]
         public void Delivery_TownFillsUpMidLoad_LaterWagonsAreNotBought()
         {
-            Scene s = BuildScene(new EconomyConfig { TrainCapacity = 8 });
+            Scene s = BuildScene(new EconomyConfig
+            {
+                TrainCapacity = 8,
+                PriceBySlots = new[] { 0f, 0.5f, 0.75f, 1f, 1.25f, 1.5f }
+            });
             Dispatch(s, s.Food, s.Food, s.Food, s.Food, s.Food, s.Food);
 
             DeliveryResult result = s.Eco.CompleteTrip(1);

@@ -10,7 +10,6 @@ namespace ChugHaul.View
     // Selectable: Id is the train's line id (one train per line); clicking it opens its orders.
     public class TrainView : SelectableView
     {
-        [SerializeField] float speed = 8f;
         [SerializeField] float turnSpeed = 6f;
 
         [Header("Waiting for orders")]
@@ -129,7 +128,7 @@ namespace ChugHaul.View
         // is the same at any frame rate.
         void StepMovement(float dt)
         {
-            float distance = speed * dt;
+            float distance = economy.Config.TrainSpeed * dt;
             if (CurrentSegment != null)
                 distance *= economy.Terrain.SpeedFactor(CurrentSegment, CurrentSegment.From, train.TotalMass);
 
