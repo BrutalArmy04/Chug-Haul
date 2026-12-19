@@ -36,11 +36,11 @@ Every external asset used in the project, with source, author and license.
 | `Assets/Art/Models/Water/Pond_1XazZeNBWG` | "Pond" | https://poly.pizza/m/1XazZeNBWG_ | Jarlan Perez (via Poly Pizza) | CC BY 3.0 | Used in `Lake_A` prefab (`Assets/Prefabs/Environment/Lake_A`) |
 | `Assets/Art/Models/Water/Pond_cYUMQWc-BOV` | "Pond" | https://poly.pizza/m/cYUMQWc-BOV | jeremy (via Poly Pizza) | CC BY 3.0 | Used in `Lake_B` prefab (`Assets/Prefabs/Environment/Lake_B`) |
 | `Assets/Art/Models/Water/Nature_0nsE2b8uXZy` | "Nature" | https://poly.pizza/m/0nsE2b8uXZy | 3Donimus (via Poly Pizza) | CC BY 3.0 | Used in `River_A` prefab (`Assets/Prefabs/Environment/River_A`) |
-| `PeopleA` (`crowd by apelab - 2-i2ZDps78-`) | "crowd" | https://poly.pizza/m/2-i2ZDps78- | apelab (via Poly Pizza) | CC BY 3.0 / CC-BY | Modified the model |
-| `PeopleB` (`ps2-style-senegalese-casamance-male-and-female`) | "Ps2 style Senegalese Casamance male and female" | https://sketchfab.com/3d-models/ps2-style-senegalese-casamance-male-and-female-cd34fcf7d3e94368ac1364c97841af2e (https://skfb.ly/pyDJy) | Humans of the World | CC BY 4.0 (Attribution 4.0) | — |
-| `PeopleC` (`low-poly-fitz-character`) | "[Low Poly] Fitz Character" | https://skfb.ly/ouYtF | danceim | CC BY 4.0 (Attribution 4.0) | — |
-| `PeopleD` (`angry-mob-of-protesters-posed-and-animated`) | "Angry Mob of Protesters posed (and animated)" | https://skfb.ly/puAuO | Jungle Jim | CC BY 4.0 (Attribution 4.0) | Removed some protesters and signboards |
-| `PeopleE` & `PeopleF` | Posed Background Characters by @Quaternius | https://quaternius.com (https://www.patreon.com/quaternius) | Quaternius | CC0 1.0 (public domain) | — |
+| `Assets/Art/Models/People/Crowd_By_Apelab` | "crowd" | https://poly.pizza/m/2-i2ZDps78- | apelab (via Poly Pizza) | CC BY 3.0 / CC-BY | Created `PeopleA` prefab |
+| `Assets/Art/Models/People/Senegalese_Casamance_Male_Female`| "Ps2 style Senegalese Casamance male and female" | https://sketchfab.com/3d-models/ps2-style-senegalese-casamance-male-and-female-cd34fcf7d3e94368ac1364c97841af2e (https://skfb.ly/pyDJy) | Humans of the World | CC BY 4.0 (Attribution 4.0) | Created `PeopleB` prefab |
+| `Assets/Art/Models/People/Fitz_Character`| "[Low Poly] Fitz Character" | https://skfb.ly/ouYtF | danceim | CC BY 4.0 (Attribution 4.0) | Created `PeopleC` prefab |
+| `Assets/Art/Models/People/Protesters`| "Angry Mob of Protesters posed (and animated)" | https://skfb.ly/puAuO | Jungle Jim | CC BY 4.0 (Attribution 4.0) | Removed some protesters and signboards and created `PeopleD` prefab |
+| `Assets/Art/Models/People/Characters_By_Quaternius` | Posed Background Characters by @Quaternius | https://quaternius.com (https://www.patreon.com/quaternius) | Quaternius | CC0 1.0 (public domain) | Created `PeopleE` & `PeopleF`|
 
 ## UI icons
 
