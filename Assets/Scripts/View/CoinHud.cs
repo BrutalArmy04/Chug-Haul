@@ -155,6 +155,23 @@ namespace ChugHaul.View
             if (msg != null) ShowMessage(msg);
         }
 
+        public void ShowMoveResult(MoveResult result)
+        {
+            string msg = result switch
+            {
+                MoveResult.Ok => null,
+                MoveResult.NoTrain => "This line has no train",
+                MoveResult.SameLine => "The train is already on this line",
+                MoveResult.NotAtStop => "The train is already travelling",
+                MoveResult.NotEmpty => "The train must be empty to change lines",
+                MoveResult.NotOnTargetLine => "That line doesn't stop here",
+                MoveResult.TargetNotActive => "Buy that line first",
+                MoveResult.TargetHasTrain => "That line already has a train",
+                _ => result.ToString()
+            };
+            if (msg != null) ShowMessage(msg);
+        }
+
         void ShowMessage(string msg)
         {
             messageText.text = msg;

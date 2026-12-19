@@ -4,7 +4,7 @@ namespace ChugHaul.Core
     {
         private readonly int locomotiveMass;
 
-        public Line Line { get; }
+        public Line Line { get; internal set; }
 
         /// <summary>Where the train is, or last was. Updated on arrival.</summary>
         public Node CurrentStop { get; internal set; }
