@@ -33,7 +33,14 @@ namespace ChugHaul.Core
 
         public int LocomotiveMass = 5;
         public int TrainCapacity = 4;
-        public float TrainSpeed = 1f;
+
+        // ---- Train motion (TrainMotion) ----
+        /// <summary>Top speed on the flat, in map units per second. Hills lower it (Terrain.SpeedFactor).</summary>
+        public float TrainMaxSpeed = 1.2f;
+        /// <summary>Pulling power: acceleration = TrainPower / total mass, so heavy trains start slowly.</summary>
+        public float TrainPower = 4f;
+        /// <summary>Braking force: deceleration = TrainBrakeForce / total mass, so heavy trains need longer to stop.</summary>
+        public float TrainBrakeForce = 4f;
 
         // ---- Demand ----
         public int DemandSlots = 5;

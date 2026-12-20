@@ -155,7 +155,7 @@ namespace ChugHaul.Core.Tests
 
         private void Dispatch(Line line, Train train, Node destination, Cargo load)
         {
-            float tripTime = line.DistanceBetween(train.CurrentStop, destination) / config.TrainSpeed;
+            float tripTime = economy.EstimateTripTime(train, destination, load); // same model the trains drive by
             Require(economy.TryDispatch(line.Id, destination, load) == DispatchResult.Ok);
             tripTicksLeft[line.Id] = (int)Math.Ceiling(tripTime / TickLength);
         }
