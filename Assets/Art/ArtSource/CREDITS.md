@@ -8,7 +8,7 @@ Every external asset used in the project, with source, author and license.
 |---|---|---|---|---|---|
 | `Assets/Art/Models/Kenney/TrainKit` | Train Kit (100 files) | https://kenney.nl/assets/train-kit | Kenney | CC0 1.0 (public domain) | Scaled, grouped into prefabs |
 | `Assets/Art/Models/Kenney/IndustrialKit` | City Kit (Industrial) (40 files) | https://kenney.nl/assets/city-kit-industrial | Kenney | CC0 1.0 (public domain) | Scaled, arranged into city prefabs; `chimney-small` used in `Industry_WaterPlant` |
-| `Assets/Art/Models/Kenney/NatureKit` | Nature Kit (330 files) | https://kenney.nl/assets/nature-kit | Kenney | CC0 1.0 (public domain) | Scaled, grouped into forest prefabs; trees used in `Industry_Sawmill` |
+| `Assets/Art/Models/Kenney/NatureKit` | Nature Kit (330 files) | https://kenney.nl/assets/nature-kit | Kenney | CC0 1.0 (public domain) | Scaled, grouped into forest prefabs; trees used in `Industry_Forest` |
 | `Assets/Art/Models/Coin` | "Coin" (FBX/GLTF, 18 Aug 2021) | https://poly.pizza/m/QHZtj94fvh | Quaternius (https://poly.pizza/u/Quaternius) | Public Domain (CC0) | Scaled, rotated, new material (Coin) |
 | `Assets/Textures/Mountain/Grass` | Grass 005 (2 Feb 2025) | https://ambientcg.com/view?id=Grass005 | ambientCG | CC0 1.0 (public domain) | Applied to hill and mountain materials |
 | `Assets/Textures/Mountain/Rock` | Rock 052 (1 Jul 2023) | https://ambientcg.com/view?id=Rock052 | ambientCG | CC0 1.0 (public domain) | Applied to mountain and cliff materials |
@@ -23,9 +23,9 @@ Every external asset used in the project, with source, author and license.
 | `Assets/Art/Models/Industries/Farm/FieldOfWheat_cNX9BRNG6ep` | "Field of wheat" (OBJ) | https://poly.pizza/m/eWhaaKNh755 | Poly by Google (via Poly Pizza) | CC BY 3.0 | Used in `Industry_Farm` prefab |
 | `Assets/Art/Models/Industries/Water/TreatmentPlant_cQw7-Eqpmok` | "Очистительный комплекс" (OBJ) | https://poly.pizza/m/cQw7-Eqpmok | Компания Экосервис (via Poly Pizza) | CC BY 3.0 | Used in `Industry_WaterPlant` prefab |
 | `Assets/Art/Models/Industries/Water/WaterTower_9ula4286qq1` | "Water tower" | https://poly.pizza/m/9ula4286qq1 | Poly by Google (via Poly Pizza) | CC BY 3.0 | Used in `Industry_WaterPlant` prefab |
-| `Assets/Art/Models/Industries/Coal/MiningCave` | 3D scene of mine | https://skfb.ly/oSBsz | Alex | CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/) | Used in `Industry_Mine` prefab |
-| `Assets/Art/Models/Industries/Wood/WoodPile_8ueXsvnRjC1` | "Wood Pile" (OBJ) | https://poly.pizza/m/8ueXsvnRjC1 | K H (Kash) (via Poly Pizza) | CC BY 3.0 | Used in `Industry_Sawmill` prefab |
-| `Assets/Art/Models/Industries/Wood/Sawmill.fbx` | "Sawmill" / "Sawmill Saw" | https://poly.pizza/m/suqpa3jKWg | Quaternius (via Poly Pizza) | Public Domain (CC0) | Used in `Industry_Sawmill` prefab |
+| `Assets/Art/Models/Industries/Coal/MiningCave` | 3D scene of mine | https://skfb.ly/oSBsz | Alex | CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/) | Used in `Industry_Ore` prefab |
+| `Assets/Art/Models/Industries/Wood/WoodPile_8ueXsvnRjC1` | "Wood Pile" (OBJ) | https://poly.pizza/m/8ueXsvnRjC1 | K H (Kash) (via Poly Pizza) | CC BY 3.0 | Used in `Industry_Forest` prefab |
+| `Assets/Art/Models/Industries/Wood/Sawmill.fbx` | "Sawmill" / "Sawmill Saw" | https://poly.pizza/m/suqpa3jKWg | Quaternius (via Poly Pizza) | Public Domain (CC0) | Used in `Industry_Forest` prefab |
 | `Assets/Art/Models/Industries/Wood/FactoryKit` & `Conveyor_Belt` | Factory Kit (3.0) (1 May 2026) | https://kenney.nl | Kenney (www.kenney.nl) | CC0 1.0 (public domain) | Created `Conveyor_Belt` prefab from Factory Kit |
 | `Assets/Art/Models/Industries/Factories/factory` | "Factory" | https://sketchfab.com/3d-models/factory-7ac166a863674a818261ba0bb1769af7 | BONOMI STUDIO (via Sketchfab) | CC BY 4.0 (Attribution 4.0) | Used in `Factory_Food` prefab |
 | `Assets/Art/Models/Bridge/MetalBridge_on7Ou` | "Metal Bridge" | https://skfb.ly/on7Ou | Vladyslav Holhanov (Sketchfab) | CC BY 4.0 (Attribution 4.0) | Used in `Bridge_L1.7` prefab (`Assets/Prefabs/Environment/Bridge_L1.7`) |
