@@ -224,6 +224,7 @@ namespace ChugHaul.Core
             trains.Remove(fromLineId);
             trains.Add(toLineId, train);
             train.Line = to;
+            train.ClearLastOrders();
 
             TrainMoved?.Invoke(train, from);
 
@@ -293,6 +294,86 @@ namespace ChugHaul.Core
 
             // Everything is checked. Update the train first, then take from the depot,
             // so DepotChanged listeners see a consistent state.
+            train.RecordOrder(train.CurrentStop, new TrainOrder(destination, wagons));
+            Dispatch(train, destination, wagons, items);
+
+            return DispatchResult.Ok;
+        }
+
+        public DispatchResult TryRepeatLastOrder(int lineId)
+        {
+            DispatchResult result = CheckRepeat(lineId, out Train train, out TrainOrder order);
+            if (result != DispatchResult.Ok)
+                return result;
+
+            var items = new List<OfferItem>(order.Load.Count);
+            foreach (CargoType wagon in order.Load)
+                items.Add(new OfferItem(wagon, 1));
+
+            Dispatch(train, order.Destination, order.Load, items);
+
+            return DispatchResult.Ok;
+        }
+
+        public TrainOrder PreviewRepeatOrder(int lineId)
+        {
+            return CheckRepeat(lineId, out _, out TrainOrder order) == DispatchResult.Ok
+                ? order
+                : null;
+        }
+
+        private DispatchResult CheckRepeat(int lineId, out Train train, out TrainOrder order)
+        {
+            RequireLine(lineId);
+            order = null;
+
+            if (!trains.TryGetValue(lineId, out train))
+                return DispatchResult.NoTrain;
+
+            if (train.State != TrainState.AtStop)
+                return DispatchResult.NotAtStop;
+
+            TrainOrder lastOrder = train.LastOrder;
+            if (lastOrder == null)
+                return DispatchResult.NoLastOrder;
+
+            if (train.Line.IndexOf(lastOrder.Destination) < 0)
+                return DispatchResult.NotOnLine;
+
+            if (ReferenceEquals(lastOrder.Destination, train.CurrentStop))
+                return DispatchResult.SameStop;
+
+            Cargo load = FitLoadToStock(train.CurrentStop, lastOrder.Load);
+            if (lastOrder.Load.Count > 0 && load.Count == 0)
+                return DispatchResult.NotInStock;
+
+            order = new TrainOrder(lastOrder.Destination, load);
+            return DispatchResult.Ok;
+        }
+
+        private Cargo FitLoadToStock(Node stop, Cargo savedLoad)
+        {
+            if (savedLoad.Count == 0)
+                return Cargo.Empty;
+
+            var fitted = new List<CargoType>(savedLoad.Count);
+            var used = new Dictionary<int, int>();
+
+            foreach (CargoType wagon in savedLoad)
+            {
+                used.TryGetValue(wagon.Id, out int count);
+                if (Depot.Count(stop, wagon) > count)
+                {
+                    fitted.Add(wagon);
+                    used[wagon.Id] = count + 1;
+                }
+            }
+
+            return new Cargo(fitted);
+        }
+
+        private void Dispatch(Train train, Node destination, Cargo wagons, IReadOnlyList<OfferItem> items)
+        {
             train.Cargo = wagons;
             train.Destination = destination;
             train.State = TrainState.Travelling;
@@ -301,8 +382,6 @@ namespace ChugHaul.Core
                 Depot.TryTakeMany(train.CurrentStop, items);
 
             TrainDeparted?.Invoke(train);
-
-            return DispatchResult.Ok;
         }
 
         /// <summary>
