@@ -17,6 +17,7 @@ namespace ChugHaul.Core
         public event Action<int> MaintenanceCharged;
         public event Action<Train> TrainRepossessed;
         public event Action<Train, Line> TrainMoved;
+        public event Action<Train> AutoRepeatChanged;
 
         public Economy(GameState gameState, Network network, EconomyConfig config = null)
         {
@@ -122,6 +123,19 @@ namespace ChugHaul.Core
             Production.Tick(dt);
             Factories.Tick(dt);
             Maintenance.Tick(dt);
+            DispatchAutoTrains();
+        }
+
+        private void DispatchAutoTrains()
+        {
+            var lineIds = new List<int>(trains.Keys);
+            lineIds.Sort();
+
+            foreach (int lineId in lineIds)
+            {
+                if (trains.TryGetValue(lineId, out Train train) && train.AutoRepeat)
+                    TryRepeatLastOrder(lineId);
+            }
         }
 
         public int GetLinePrice(Line line)
@@ -225,8 +239,12 @@ namespace ChugHaul.Core
             trains.Add(toLineId, train);
             train.Line = to;
             train.ClearLastOrders();
+            bool wasAuto = train.AutoRepeat;
+            train.AutoRepeat = false;
 
             TrainMoved?.Invoke(train, from);
+            if (wasAuto)
+                AutoRepeatChanged?.Invoke(train);
 
             return MoveResult.Ok;
         }
@@ -313,6 +331,22 @@ namespace ChugHaul.Core
             Dispatch(train, order.Destination, order.Load, items);
 
             return DispatchResult.Ok;
+        }
+
+        public bool SetAutoRepeat(int lineId, bool on)
+        {
+            RequireLine(lineId);
+
+            if (!trains.TryGetValue(lineId, out Train train))
+                return false;
+
+            if (train.AutoRepeat == on)
+                return true;
+
+            train.AutoRepeat = on;
+            AutoRepeatChanged?.Invoke(train);
+
+            return true;
         }
 
         public TrainOrder PreviewRepeatOrder(int lineId)

@@ -22,6 +22,7 @@ namespace ChugHaul.View
         [SerializeField] TMP_Text body;      // rich text, built in code
         [SerializeField] Button buyButton;   // its TMP_Text shows "Buy line" / "Buy train"; hidden when there's nothing to buy
         [SerializeField] Button closeButton;
+        [SerializeField] Toggle autoToggle;
 
         // Raised after every purchase attempt, so the HUD can explain a refusal.
         public event Action<int, BuyResult> PurchaseAttempted;
@@ -40,6 +41,7 @@ namespace ChugHaul.View
             this.config = config;
             buyButton.onClick.AddListener(Buy);
             closeButton.onClick.AddListener(Dismiss);
+            if (autoToggle != null) autoToggle.onValueChanged.AddListener(SetAuto);
             gameObject.SetActive(false);
         }
 
@@ -70,6 +72,7 @@ namespace ChugHaul.View
             economy.TrainDeparted += OnTrainChanged;
             economy.TrainArrived += OnTrainArrived;
             economy.TrainRepossessed += OnTrainChanged;
+            economy.AutoRepeatChanged += OnTrainChanged;
         }
 
         void OnDisable()
@@ -80,6 +83,7 @@ namespace ChugHaul.View
             economy.TrainDeparted -= OnTrainChanged;
             economy.TrainArrived -= OnTrainArrived;
             economy.TrainRepossessed -= OnTrainChanged;
+            economy.AutoRepeatChanged -= OnTrainChanged;
         }
 
         void Update()
@@ -104,9 +108,23 @@ namespace ChugHaul.View
             // On Ok, LineActivated or TrainBought moves the prompt on to its next step.
         }
 
+        void SetAuto(bool on)
+        {
+            if (line != null) economy.SetAutoRepeat(line.Id, on);
+        }
+
+        void RefreshAutoToggle(Train train)
+        {
+            if (autoToggle == null) return;
+
+            autoToggle.gameObject.SetActive(train != null);
+            autoToggle.SetIsOnWithoutNotify(train != null && train.AutoRepeat);
+        }
+
         void Refresh()
         {
             Train train = line.IsActive ? economy.GetTrain(line.Id) : null;
+            RefreshAutoToggle(train);
 
             title.text = $"Line {line.Id}";
 

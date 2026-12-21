@@ -39,6 +39,7 @@ namespace ChugHaul.View
         [SerializeField] TMP_Text summaryText;
         [SerializeField] Button goButton;
         [SerializeField] Button repeatButton;
+        [SerializeField] Toggle autoToggle;
         [SerializeField] Color unpaidColor = new Color(0.6f, 0.6f, 0.6f); // wagons that would earn nothing
 
         // Raised after every Go, so the HUD can explain a refusal.
@@ -66,6 +67,7 @@ namespace ChugHaul.View
             closeButton.onClick.AddListener(Dismiss);
             goButton.onClick.AddListener(Go);
             if (repeatButton != null) repeatButton.onClick.AddListener(Repeat);
+            if (autoToggle != null) autoToggle.onValueChanged.AddListener(SetAuto);
             gameObject.SetActive(false);
         }
 
@@ -80,6 +82,7 @@ namespace ChugHaul.View
             BuildMoveButtons();
             gameObject.SetActive(true); // OnEnable subscribes to Core
             RefreshOffer();
+            RefreshAutoToggle();
         }
 
         public void Close()
@@ -102,6 +105,7 @@ namespace ChugHaul.View
             economy.TrainDeparted += OnTrainDeparted;
             economy.TrainRepossessed += OnTrainRepossessed;
             economy.TrainMoved += OnTrainMoved;
+            economy.AutoRepeatChanged += OnAutoRepeatChanged;
         }
 
         void OnDisable()
@@ -112,6 +116,7 @@ namespace ChugHaul.View
             economy.TrainDeparted -= OnTrainDeparted;
             economy.TrainRepossessed -= OnTrainRepossessed;
             economy.TrainMoved -= OnTrainMoved;
+            economy.AutoRepeatChanged -= OnAutoRepeatChanged;
         }
 
         void Update()
@@ -150,6 +155,11 @@ namespace ChugHaul.View
         void OnTrainMoved(Train moved, Line from)
         {
             if (moved == train) Open(train);
+        }
+
+        void OnAutoRepeatChanged(Train changed)
+        {
+            if (changed == train) RefreshAutoToggle();
         }
 
         // ---- Destination ----
@@ -363,6 +373,16 @@ namespace ChugHaul.View
 
             DispatchResult result = economy.TryRepeatLastOrder(train.Line.Id);
             DispatchAttempted?.Invoke(result);
+        }
+
+        void RefreshAutoToggle()
+        {
+            if (autoToggle != null) autoToggle.SetIsOnWithoutNotify(train.AutoRepeat);
+        }
+
+        void SetAuto(bool on)
+        {
+            if (train != null) economy.SetAutoRepeat(train.Line.Id, on);
         }
     }
 }

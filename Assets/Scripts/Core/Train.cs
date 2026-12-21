@@ -21,6 +21,8 @@ namespace ChugHaul.Core
 
         public int Capacity { get; }
 
+        public bool AutoRepeat { get; internal set; }
+
         public TrainOrder LastOrder =>
             CurrentStop != null && lastOrders.TryGetValue(CurrentStop, out TrainOrder order)
                 ? order
