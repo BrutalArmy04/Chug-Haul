@@ -69,6 +69,43 @@ namespace ChugHaul.Core
             return Maintenance.GetLineMaintenance(line);
         }
 
+        /// <summary>
+        /// How many seconds a trip would take with this load: the momentum model driven along the
+        /// real track, with the load's mass and each segment's hills. Changes nothing.
+        /// </summary>
+        public float EstimateTripTime(Train train, Node destination, Cargo load)
+        {
+            if (train == null) throw new ArgumentNullException(nameof(train));
+            if (destination == null) throw new ArgumentNullException(nameof(destination));
+
+            IReadOnlyList<Segment> path = train.Line.PathBetween(train.CurrentStop, destination);
+            float mass = train.MassWith(load);
+
+            float length = 0f;
+            foreach (Segment seg in path)
+                length += seg.Length;
+
+            var motion = new TrainMotion(length, config);
+            int segment = 0;
+            float segmentEnd = path.Count > 0 ? path[0].Length : 0f;
+
+            const float step = 0.02f;
+            for (int guard = 0; !motion.Arrived && guard < 10_000_000; guard++)
+            {
+                // The hill factor of the segment the train is on, as TrainView uses it.
+                while (segment < path.Count - 1 && motion.Distance >= segmentEnd)
+                {
+                    segment++;
+                    segmentEnd += path[segment].Length;
+                }
+
+                Segment on = path[segment];
+                motion.Step(step, mass, Terrain.SpeedFactor(on, on.From, mass));
+            }
+
+            return motion.Elapsed;
+        }
+
         /// <summary>What a train could load at this node right now.</summary>
         public IReadOnlyList<OfferItem> GetOffer(Node node)
         {
