@@ -16,6 +16,7 @@ namespace ChugHaul.Core
         public event Action<Train, DeliveryResult> TrainArrived;
         public event Action<int> MaintenanceCharged;
         public event Action<Train> TrainRepossessed;
+        public event Action<Train, Line> TrainMoved;
 
         public Economy(GameState gameState, Network network, EconomyConfig config = null)
         {
@@ -38,6 +39,8 @@ namespace ChugHaul.Core
             Maintenance.MaintenanceCharged += amount => MaintenanceCharged?.Invoke(amount);
             Maintenance.TrainRepossessed += train => TrainRepossessed?.Invoke(train);
         }
+
+        public EconomyConfig Config => config;
 
         /// <summary>Every cargo kind in the game.</summary>
         public CargoCatalog Cargos { get; }
@@ -64,6 +67,43 @@ namespace ChugHaul.Core
         public int GetLineMaintenance(Line line)
         {
             return Maintenance.GetLineMaintenance(line);
+        }
+
+        /// <summary>
+        /// How many seconds a trip would take with this load: the momentum model driven along the
+        /// real track, with the load's mass and each segment's hills. Changes nothing.
+        /// </summary>
+        public float EstimateTripTime(Train train, Node destination, Cargo load)
+        {
+            if (train == null) throw new ArgumentNullException(nameof(train));
+            if (destination == null) throw new ArgumentNullException(nameof(destination));
+
+            IReadOnlyList<Segment> path = train.Line.PathBetween(train.CurrentStop, destination);
+            float mass = train.MassWith(load);
+
+            float length = 0f;
+            foreach (Segment seg in path)
+                length += seg.Length;
+
+            var motion = new TrainMotion(length, config);
+            int segment = 0;
+            float segmentEnd = path.Count > 0 ? path[0].Length : 0f;
+
+            const float step = 0.02f;
+            for (int guard = 0; !motion.Arrived && guard < 10_000_000; guard++)
+            {
+                // The hill factor of the segment the train is on, as TrainView uses it.
+                while (segment < path.Count - 1 && motion.Distance >= segmentEnd)
+                {
+                    segment++;
+                    segmentEnd += path[segment].Length;
+                }
+
+                Segment on = path[segment];
+                motion.Step(step, mass, Terrain.SpeedFactor(on, on.From, mass));
+            }
+
+            return motion.Elapsed;
         }
 
         /// <summary>What a train could load at this node right now.</summary>
@@ -155,6 +195,65 @@ namespace ChugHaul.Core
             TrainBought?.Invoke(train);
 
             return BuyResult.Ok;
+        }
+
+        public IReadOnlyList<Line> GetMoveTargets(int fromLineId)
+        {
+            Line from = RequireLine(fromLineId);
+            var targets = new List<Line>();
+
+            foreach (Line line in network.Lines)
+            {
+                if (CheckMove(from, line) == MoveResult.Ok)
+                    targets.Add(line);
+            }
+
+            return targets.AsReadOnly();
+        }
+
+        public MoveResult TryMoveTrain(int fromLineId, int toLineId)
+        {
+            Line from = RequireLine(fromLineId);
+            Line to = RequireLine(toLineId);
+
+            MoveResult result = CheckMove(from, to);
+            if (result != MoveResult.Ok)
+                return result;
+
+            Train train = trains[fromLineId];
+            trains.Remove(fromLineId);
+            trains.Add(toLineId, train);
+            train.Line = to;
+
+            TrainMoved?.Invoke(train, from);
+
+            return MoveResult.Ok;
+        }
+
+        private MoveResult CheckMove(Line from, Line to)
+        {
+            if (!trains.TryGetValue(from.Id, out Train train))
+                return MoveResult.NoTrain;
+
+            if (ReferenceEquals(from, to))
+                return MoveResult.SameLine;
+
+            if (train.State != TrainState.AtStop)
+                return MoveResult.NotAtStop;
+
+            if (train.Cargo.Count > 0)
+                return MoveResult.NotEmpty;
+
+            if (!to.Contains(train.CurrentStop))
+                return MoveResult.NotOnTargetLine;
+
+            if (!to.IsActive)
+                return MoveResult.TargetNotActive;
+
+            if (trains.ContainsKey(to.Id))
+                return MoveResult.TargetHasTrain;
+
+            return MoveResult.Ok;
         }
 
         /// <summary>

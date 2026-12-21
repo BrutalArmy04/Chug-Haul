@@ -10,7 +10,7 @@ namespace ChugHaul.Core
     public class EconomyConfig
     {
         // ---- Money ----
-        public int StartingCoins = 100;
+        public int StartingCoins = 75;
         public int TrainPrice = 40;
         /// <summary>Multiplies Line.Cost when buying a line.</summary>
         public float LinePriceFactor = 1f;
@@ -34,17 +34,25 @@ namespace ChugHaul.Core
         public int LocomotiveMass = 5;
         public int TrainCapacity = 4;
 
+        // ---- Train motion (TrainMotion) ----
+        /// <summary>Top speed on the flat, in map units per second. Hills lower it (Terrain.SpeedFactor).</summary>
+        public float TrainMaxSpeed = 1.2f;
+        /// <summary>Pulling power: acceleration = TrainPower / total mass, so heavy trains start slowly.</summary>
+        public float TrainPower = 4f;
+        /// <summary>Braking force: deceleration = TrainBrakeForce / total mass, so heavy trains need longer to stop.</summary>
+        public float TrainBrakeForce = 4f;
+
         // ---- Demand ----
         public int DemandSlots = 5;
         /// <summary>Price multiplier, indexed by number of free slots (0..DemandSlots).</summary>
-        public float[] PriceBySlots = { 0f, 0.50f, 0.75f, 1.00f, 1.25f, 1.50f };
+        public float[] PriceBySlots = { 0f, 0.85f, 1.00f, 1.15f, 1.30f, 1.50f };
         /// <summary>Seconds between a city consuming goods.</summary>
-        public float CityConsumeInterval = 45f;
+        public float CityConsumeInterval = 20f;
 
         // ---- Supply ----
-        public float IndustryInterval = 20f;
+        public float IndustryInterval = 10f;
         public int DepotCapacity = 8;
-        public float FactoryInterval = 30f;
+        public float FactoryInterval = 15f;
 
         // ---- Passengers ----
         public int WaitingRoomSize = 6;

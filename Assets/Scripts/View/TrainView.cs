@@ -10,7 +10,6 @@ namespace ChugHaul.View
     // Selectable: Id is the train's line id (one train per line); clicking it opens its orders.
     public class TrainView : SelectableView
     {
-        [SerializeField] float speed = 8f;
         [SerializeField] float turnSpeed = 6f;
 
         [Header("Waiting for orders")]
@@ -27,6 +26,7 @@ namespace ChugHaul.View
         Node cameFrom;
 
         IReadOnlyList<Segment> path;
+        TrainMotion motion; // this trip's speed and distance, from the Core momentum model
         readonly List<Vector3> waypoints = new List<Vector3>();
         readonly List<int> waypointSegment = new List<int>(); // index in path of the segment each waypoint is on
         int next = -1; // waypoint being approached; -1 = standing still
@@ -47,6 +47,30 @@ namespace ChugHaul.View
             this.economy = economy;
             this.train = train;
             this.stopPadding = stopPadding;
+            StandOnLine();
+
+            if (waitingMarker != null)
+                markerRest = waitingMarker.transform.localPosition;
+
+            economy.TrainDeparted += OnTrainDeparted;
+            economy.TrainMoved += OnTrainMoved;
+            RefreshMarker();
+        }
+
+        void OnDestroy()
+        {
+            if (economy == null) return;
+            economy.TrainDeparted -= OnTrainDeparted;
+            economy.TrainMoved -= OnTrainMoved;
+        }
+
+        void OnTrainMoved(Train moved, Line from)
+        {
+            if (moved == train) StandOnLine();
+        }
+
+        void StandOnLine()
+        {
             Id = train.Line.Id;
 
             // Stand as if the train had just arrived at its stop from a neighbouring stop.
@@ -57,17 +81,6 @@ namespace ChugHaul.View
             transform.position = StopPoint(train.CurrentStop, cameFrom);
             FaceAfterArrival(train.CurrentStop, cameFrom);
             transform.rotation = Quaternion.LookRotation(desiredDir);
-
-            if (waitingMarker != null)
-                markerRest = waitingMarker.transform.localPosition;
-
-            economy.TrainDeparted += OnTrainDeparted;
-            RefreshMarker();
-        }
-
-        void OnDestroy()
-        {
-            if (economy != null) economy.TrainDeparted -= OnTrainDeparted;
         }
 
         void OnTrainDeparted(Train departed)
@@ -99,6 +112,17 @@ namespace ChugHaul.View
             trail.Clear();
             trail.Add(transform.position);
 
+            // The trip is the track actually driven: from where the train stands, through every
+            // waypoint, to where it will halt. The model brakes to stop exactly there.
+            float length = 0f;
+            Vector3 from = transform.position;
+            foreach (Vector3 point in waypoints)
+            {
+                length += Vector3.Distance(from, point);
+                from = point;
+            }
+            motion = new TrainMotion(length, economy.Config);
+
             next = 0;
             RefreshMarker();
         }
@@ -123,15 +147,18 @@ namespace ChugHaul.View
                     markerRest + Vector3.up * (Mathf.Sin(Time.time * markerBobSpeed) * markerBobHeight);
         }
 
-        // The only place that moves the train. M2 swaps in the momentum model here; the elevation
-        // task multiplies the speed by the terrain factor of CurrentSegment.
-        // Distance left over after reaching a waypoint carries on to the next one, so the speed
-        // is the same at any frame rate.
+        // The only place that moves the train. The Core momentum model (TrainMotion) says how far it
+        // goes this frame: it speeds up leaving a stop (slower when heavy), is held back on hills
+        // (the terrain factor of CurrentSegment) and brakes to stop exactly at the destination.
+        // This walks the waypoints by that distance; what's left after a waypoint carries on to
+        // the next, so middle stops are driven through at full speed.
         void StepMovement(float dt)
         {
-            float distance = speed * dt;
-            if (CurrentSegment != null)
-                distance *= economy.Terrain.SpeedFactor(CurrentSegment, CurrentSegment.From, train.TotalMass);
+            int mass = train.TotalMass;
+            float factor = CurrentSegment != null
+                ? economy.Terrain.SpeedFactor(CurrentSegment, CurrentSegment.From, mass)
+                : 1f;
+            float distance = motion.Step(dt, mass, factor);
 
             while (next < waypoints.Count)
             {
@@ -144,13 +171,23 @@ namespace ChugHaul.View
                 if (remaining > distance)
                 {
                     transform.position += desiredDir * distance;
-                    return;
+                    break;
                 }
 
                 transform.position = waypoints[next];
                 trail.Add(waypoints[next]);
                 distance -= remaining;
                 next++;
+            }
+
+            // The model has stopped at the end: be exactly at the halt, whatever rounding left over.
+            if (motion.Arrived)
+            {
+                for (; next < waypoints.Count; next++)
+                {
+                    transform.position = waypoints[next];
+                    trail.Add(waypoints[next]);
+                }
             }
         }
 
@@ -159,6 +196,7 @@ namespace ChugHaul.View
             Segment last = path[path.Count - 1];
             next = -1;
             path = null;
+            motion = null;
             cameFrom = last.From;
 
             economy.CompleteTrip(train.Line.Id); // exactly once per trip: Core pays and raises TrainArrived
