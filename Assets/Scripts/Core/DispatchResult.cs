@@ -8,6 +8,7 @@ namespace ChugHaul.Core
         NotOnLine,
         SameStop,
         OverCapacity,
-        NotInStock
+        NotInStock,
+        NoLastOrder
     }
 }

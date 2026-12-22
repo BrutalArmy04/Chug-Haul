@@ -150,6 +150,7 @@ namespace ChugHaul.View
                 DispatchResult.SameStop => "The train is already there",
                 DispatchResult.OverCapacity => "Too many wagons for this train",
                 DispatchResult.NotInStock => "Not enough of that in stock",
+                DispatchResult.NoLastOrder => "No previous order",
                 _ => result.ToString()
             };
             if (msg != null) ShowMessage(msg);
