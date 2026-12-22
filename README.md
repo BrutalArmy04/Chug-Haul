@@ -9,8 +9,8 @@ A low-poly 3D train tycoon. Buy railway lines between cities and industries, put
 ### Windows build (no Unity needed)
 
 1. Download [`Build_Executabil/ChugHaul_Windows.zip`](Build_Executabil/ChugHaul_Windows.zip) from this repository.
-2. Extract **all** of it into one folder. `ChugHaul.exe` needs the other files and folders that sit next to it, so don't run it from inside the zip.
-3. Run **`ChugHaul.exe`**. The game opens full screen.
+2. Extract **all** of it into one folder. `Chug & Haul.exe` needs the other files and folders that sit next to it, so don't run it from inside the zip.
+3. Run **`Chug & Haul.exe`**. The game opens full screen.
 
 The build is for 64-bit Windows. It is not signed, so Windows SmartScreen may ask for confirmation the first time: choose **More info**, then **Run anyway**.
 
@@ -89,5 +89,6 @@ The full list of assets, sources and licences is in [`Assets/Art/ArtSource/CREDI
   "C:\Program Files\Unity\Hub\Editor\6000.6.4f1\Editor\Unity.exe" -batchmode -projectPath . -runTests -testPlatform EditMode -testResults TestResults.xml
   ```
 - **Developer keys.** In the Unity editor and in development builds only: `M` adds 500 coins and `X` switches between normal and 5x speed.
+- **Windows build.** The build in `Build_Executabil/` is updated once per sprint, from `main`.
 - **Sprint reports** are in `Rapoarte_Sprint/`.
 - No accounts or credentials are needed.
