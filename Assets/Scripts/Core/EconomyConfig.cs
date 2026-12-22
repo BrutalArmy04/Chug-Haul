@@ -16,19 +16,19 @@ namespace ChugHaul.Core
         public float LinePriceFactor = 1f;
 
         // ---- Cargo / trains ----
-        /// <summary>Every cargo kind: id, name, base value, wagon mass. First guesses.</summary>
+        /// <summary>Every cargo kind: id, name, base value, wagon mass, tier. First guesses.</summary>
         public CargoType[] Cargos =
         {
             // Basic goods
             new CargoType(1, "Passengers", 5, 1, isPassengers: true),
             new CargoType(2, "Mail", 8, 1),
             // Raw goods (made by industries)
-            new CargoType(3, "Grain", 6, 3),
-            new CargoType(4, "Logs", 6, 3),
-            new CargoType(5, "Ore", 7, 4),
+            new CargoType(3, "Grain", 6, 3, tier: 1),
+            new CargoType(4, "Logs", 6, 3, tier: 1),
+            new CargoType(5, "Ore", 7, 4, tier: 1),
             // Processed goods (made by city factories)
-            new CargoType(6, "Food", 10, 2),   // Grain -> Food
-            new CargoType(7, "Lumber", 12, 3), // Logs -> Lumber
+            new CargoType(6, "Food", 10, 2, tier: 2),   // Grain -> Food
+            new CargoType(7, "Lumber", 12, 3, tier: 2), // Logs -> Lumber
         };
 
         public int LocomotiveMass = 5;
@@ -46,8 +46,13 @@ namespace ChugHaul.Core
         public int DemandSlots = 5;
         /// <summary>Price multiplier, indexed by number of free slots (0..DemandSlots).</summary>
         public float[] PriceBySlots = { 0f, 0.85f, 1.00f, 1.15f, 1.30f, 1.50f };
-        /// <summary>Seconds between a city consuming goods.</summary>
+        /// <summary>Seconds between a level-1 city consuming goods.</summary>
         public float CityConsumeInterval = 20f;
+
+        // ---- City growth ----
+        public int[] CityLevelPoints = { 0, 40, 120 };
+        public float[] CityConsumeIntervalFactor = { 1f, 0.75f, 0.5f };
+        public int CityWantsFromTier = 2;
 
         // ---- Supply ----
         public float IndustryInterval = 10f;

@@ -22,7 +22,7 @@ namespace ChugHaul.Core
         /// <summary>Cargo this node supplies.</summary>
         public IReadOnlyList<CargoType> Produces { get; }
 
-        /// <summary>Cargo this node wants. Never overlaps Produces.</summary>
+        /// <summary>Cargo this node wants from the start (DemandSystem.WantedBy has what it wants now). Never overlaps Produces.</summary>
         public IReadOnlyList<CargoType> Demands { get; }
 
         public Node(

@@ -67,6 +67,8 @@ namespace ChugHaul.View
             if (economy == null) return;
             economy.Depot.DepotChanged += OnDepotChanged;
             economy.Demand.DemandChanged += OnDemandChanged;
+            economy.Growth.PointsChanged += OnPointsChanged;
+            economy.Growth.CityLeveledUp += OnCityLeveledUp;
         }
 
         void OnDisable()
@@ -74,10 +76,14 @@ namespace ChugHaul.View
             if (economy == null) return;
             economy.Depot.DepotChanged -= OnDepotChanged;
             economy.Demand.DemandChanged -= OnDemandChanged;
+            economy.Growth.PointsChanged -= OnPointsChanged;
+            economy.Growth.CityLeveledUp -= OnCityLeveledUp;
         }
 
         void OnDepotChanged(Node changed, CargoType cargo, int count) => RefreshIfShown(changed);
         void OnDemandChanged(Node changed, CargoType cargo, int freeSlots) => RefreshIfShown(changed);
+        void OnPointsChanged(Node changed, int points) => RefreshIfShown(changed);
+        void OnCityLeveledUp(Node changed, int level) => RefreshIfShown(changed);
 
         void OnProductionStalled(Node n) { productionStalled.Add(n); RefreshIfShown(n); }
         void OnProductionResumed(Node n) { productionStalled.Remove(n); RefreshIfShown(n); }
@@ -95,6 +101,7 @@ namespace ChugHaul.View
 
             var text = new StringBuilder();
             text.AppendLine(KindText(node));
+            if (node.Kind == NodeKind.City) text.AppendLine(LevelText(node));
             AppendProduces(text);
             AppendStored(text);
             AppendWants(text);
@@ -110,6 +117,15 @@ namespace ChugHaul.View
             return f == null
                 ? "City"
                 : $"City · {f.Output.Name} plant: {f.Input.Name} → {f.Output.Name}";
+        }
+
+        string LevelText(Node city)
+        {
+            int level = economy.Growth.Level(city);
+            int? next = economy.Growth.NextLevelAt(city);
+            return next.HasValue
+                ? $"Level {level} · {economy.Growth.Points(city)}/{next.Value}"
+                : $"Level {level} · max";
         }
 
         // What the node makes (raw cargo, and a factory's product) and how full its depot is.
@@ -159,10 +175,11 @@ namespace ChugHaul.View
         // What the node wants: one pip per free slot, and the price the next wagon would get.
         void AppendWants(StringBuilder text)
         {
-            if (node.Demands.Count == 0) return;
+            IReadOnlyList<CargoType> wanted = economy.Demand.WantedBy(node);
+            if (wanted.Count == 0) return;
 
             text.AppendLine().AppendLine("<b>Wants</b>");
-            foreach (CargoType cargo in node.Demands)
+            foreach (CargoType cargo in wanted)
             {
                 int free = economy.Demand.FreeSlots(node, cargo);
                 string pips = new string('●', free) + new string('○', config.DemandSlots - free);

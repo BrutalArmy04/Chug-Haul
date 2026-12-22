@@ -34,6 +34,7 @@ namespace ChugHaul.Core
             Depot = new DepotSystem(this.network, Cargos, this.config);
             Production = new ProductionSystem(this.network, Depot, this.config);
             Factories = new FactorySystem(this.network, Demand, Depot, this.config);
+            Growth = new GrowthSystem(this.network, Demand, Cargos, this.config);
             Terrain = new Terrain(this.config);
             Maintenance = new MaintenanceSystem(this.gameState, this.network, Terrain, this.config, trains);
 
@@ -54,6 +55,8 @@ namespace ChugHaul.Core
 
         /// <summary>City factories turning raw material into products.</summary>
         public FactorySystem Factories { get; }
+
+        public GrowthSystem Growth { get; }
 
         public Terrain Terrain { get; }
 
@@ -448,6 +451,16 @@ namespace ChugHaul.Core
                 gameState.Earn(result.Total);
 
             Maintenance.RecordIncome(train, result.Total);
+
+            if (destination.Kind == NodeKind.City)
+            {
+                int sold = 0;
+                foreach (WagonDelivery wagon in result.Wagons)
+                {
+                    if (wagon.Outcome == WagonOutcome.Sold) sold++;
+                }
+                Growth.AddPoints(destination, sold);
+            }
 
             TrainArrived?.Invoke(train, result);
 

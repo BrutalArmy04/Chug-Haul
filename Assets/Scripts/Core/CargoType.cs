@@ -15,7 +15,10 @@ namespace ChugHaul.Core
         /// </summary>
         public bool IsPassengers { get; }
 
-        public CargoType(int id, string name, int baseValue, int wagonMass, bool isPassengers = false)
+        public int Tier { get; }
+
+        public CargoType(int id, string name, int baseValue, int wagonMass, bool isPassengers = false,
+            int tier = 0)
         {
             if (string.IsNullOrWhiteSpace(name))
                 throw new ArgumentException("A cargo type needs a name.", nameof(name));
@@ -23,12 +26,15 @@ namespace ChugHaul.Core
                 throw new ArgumentOutOfRangeException(nameof(baseValue));
             if (wagonMass < 0)
                 throw new ArgumentOutOfRangeException(nameof(wagonMass));
+            if (tier < 0)
+                throw new ArgumentOutOfRangeException(nameof(tier));
 
             Id = id;
             Name = name;
             BaseValue = baseValue;
             WagonMass = wagonMass;
             IsPassengers = isPassengers;
+            Tier = tier;
         }
     }
 }

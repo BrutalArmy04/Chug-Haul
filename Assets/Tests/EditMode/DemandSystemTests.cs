@@ -372,6 +372,97 @@ namespace ChugHaul.Core.Tests
             Assert.That(system.FreeSlots(plant, food), Is.EqualTo(config.DemandSlots));
         }
 
+        [Test]
+        public void AddDemand_CreatesAnEmptyStock_AndRaisesDemandChanged()
+        {
+            var seen = new List<(Node, CargoType, int)>();
+            demand.DemandChanged += (n, c, free) => seen.Add((n, c, free));
+            var grain = new CargoType(9, "Grain", 6, 3, tier: 1);
+
+            Assert.That(demand.AddDemand(city, grain), Is.True);
+
+            Assert.That(demand.Wants(city, grain), Is.True);
+            Assert.That(demand.FreeSlots(city, grain), Is.EqualTo(config.DemandSlots));
+            Assert.That(seen, Is.EqualTo(new[] { (city, grain, config.DemandSlots) }));
+        }
+
+        [Test]
+        public void AddDemand_ForCargoAlreadyWanted_ReturnsFalse_AndChangesNothing()
+        {
+            demand.TryAccept(city, food);
+            int events = 0;
+            demand.DemandChanged += (n, c, free) => events++;
+
+            Assert.That(demand.AddDemand(city, food), Is.False);
+
+            Assert.That(events, Is.EqualTo(0));
+            Assert.That(demand.FreeSlots(city, food), Is.EqualTo(config.DemandSlots - 1));
+            Assert.That(demand.WantedBy(city), Is.EqualTo(new[] { food }));
+        }
+
+        [Test]
+        public void AddDemand_Rejects_Passengers_ProducedCargo_FactoryOutput_AndIndustries()
+        {
+            var ore = new CargoType(9, "Ore", 7, 4, tier: 1);
+            var plant = new Node(5, "Plant", 0, 0,
+                demands: new[] { food },
+                factory: new Factory(food, ore));
+            var mine = new Node(6, "Mine", 0, 0, produces: new[] { ore }, kind: NodeKind.Industry);
+            var system = new DemandSystem(new Network(new[] { plant, mine }, new Line[0]), config);
+
+            Assert.Throws<ArgumentException>(() => demand.AddDemand(city, passengers));
+            Assert.Throws<ArgumentException>(() => demand.AddDemand(city, mail));
+            Assert.Throws<ArgumentException>(() => system.AddDemand(plant, ore));
+            Assert.Throws<ArgumentException>(() => system.AddDemand(mine, food));
+            Assert.Throws<ArgumentNullException>(() => demand.AddDemand(null, food));
+            Assert.Throws<ArgumentNullException>(() => demand.AddDemand(city, null));
+        }
+
+        [Test]
+        public void WantedBy_ListsStartingDemandsThenAddedOnes_WithoutPassengers()
+        {
+            var grain = new CargoType(9, "Grain", 6, 3, tier: 1);
+            demand.AddDemand(city, grain);
+
+            Assert.That(demand.WantedBy(city), Is.EqualTo(new[] { food, grain }));
+            Assert.That(demand.WantedBy(farm), Is.EqualTo(new[] { mail }));
+            Assert.That(demand.WantedBy(null), Is.Empty);
+        }
+
+        [Test]
+        public void AddedStock_IsConsumedLikeAnyOther()
+        {
+            var grain = new CargoType(9, "Grain", 6, 3, tier: 1);
+            demand.AddDemand(city, grain);
+            demand.TryAccept(city, grain);
+
+            demand.Tick(config.CityConsumeInterval);
+
+            Assert.That(demand.FreeSlots(city, grain), Is.EqualTo(config.DemandSlots));
+        }
+
+        [Test]
+        public void SetConsumeInterval_ChangesOnlyThatNodesSpeed()
+        {
+            demand.SetConsumeInterval(city, 5f);
+            demand.TryAccept(city, food);
+            demand.TryAccept(farm, mail);
+
+            demand.Tick(5f);
+
+            Assert.That(demand.ConsumeInterval(city), Is.EqualTo(5f));
+            Assert.That(demand.ConsumeInterval(farm), Is.EqualTo(config.CityConsumeInterval));
+            Assert.That(demand.FreeSlots(city, food), Is.EqualTo(config.DemandSlots));
+            Assert.That(demand.FreeSlots(farm, mail), Is.EqualTo(config.DemandSlots - 1));
+        }
+
+        [Test]
+        public void SetConsumeInterval_RejectsZeroOrLess()
+        {
+            Assert.Throws<ArgumentOutOfRangeException>(() => demand.SetConsumeInterval(city, 0f));
+            Assert.Throws<ArgumentOutOfRangeException>(() => demand.SetConsumeInterval(city, -1f));
+        }
+
         // ---------- Economy.Tick ----------
 
         [Test]
