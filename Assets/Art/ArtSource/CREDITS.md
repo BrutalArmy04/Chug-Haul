@@ -59,6 +59,7 @@ Every external asset used in the project, with source, author and license.
 | `Assets/Textures/UI/Cargo` (`passengers`) | Tabletop players icon | https://game-icons.net/1x1/delapouite/tabletop-players.html#download | Delapouite | CC BY 3.0 | Added colours and used as passengers UI icon |
 | `Assets/Textures/UI/Cargo` (`water tank`) | Water tank icon | https://game-icons.net/1x1/delapouite/water-tank.html#download | Delapouite | CC BY 3.0 | Added colours and used as extra water tank UI icon |
 | `Assets/Textures/UI/Cargo` (`wood`) | Wood Pile icon | https://game-icons.net/1x1/delapouite/wood-pile.html#download | Delapouite | CC BY 3.0 | Added colours and used as logs cargo UI icon |
+| `Assets/Textures/UI/LevelUp` (`round-star`) | Round star icon | https://game-icons.net/1x1/delapouite/round-star.html | Delapouite | CC BY 3.0 | Used as sparkle particle texture for the city level-up effect |
 
 ## Map
 
