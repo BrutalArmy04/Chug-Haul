@@ -320,7 +320,7 @@ namespace ChugHaul.Core.Tests
             DeliveryResult after = eco.PreviewDelivery(train, bucharest, new Cargo(new[] { food }));
             Assert.That(after.Wagons[0].Outcome, Is.EqualTo(WagonOutcome.Sold));
             Assert.That(after.Wagons[0].FreeSlotsBefore, Is.EqualTo(5));
-            Assert.That(after.Total, Is.EqualTo(15));
+            Assert.That(after.Total, Is.EqualTo(15 + eco.Config.FirstDeliveryBonus));
         }
 
         [Test]

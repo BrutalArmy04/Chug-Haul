@@ -49,6 +49,11 @@ namespace ChugHaul.Core
         /// <summary>Seconds between a level-1 city consuming goods.</summary>
         public float CityConsumeInterval = 20f;
 
+        // ---- Delivery bonuses ----
+        public float VarietyBonusPerCargo = 0.10f;
+        public float VarietyBonusMax = 0.20f;
+        public int FirstDeliveryBonus = 5;
+
         // ---- City growth ----
         public int[] CityLevelPoints = { 0, 40, 120 };
         public float[] CityConsumeIntervalFactor = { 1f, 0.75f, 0.5f };

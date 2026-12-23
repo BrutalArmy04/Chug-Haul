@@ -380,8 +380,8 @@ namespace ChugHaul.Core.Tests
                 Is.EqualTo(DispatchResult.Ok));
             int coins = state.Coins;
             DeliveryResult grainSale = eco.CompleteTrip(5);
-            Assert.That(grainSale.Total, Is.EqualTo(9)); // Grain is worth 6, first slot pays 150%
-            Assert.That(state.Coins, Is.EqualTo(coins + 9));
+            Assert.That(grainSale.Total, Is.EqualTo(9 + cfg.FirstDeliveryBonus)); // Grain is worth 6, first slot pays 150%
+            Assert.That(state.Coins, Is.EqualTo(coins + 9 + cfg.FirstDeliveryBonus));
 
             // 3. The factory turns the Grain into Food and frees the demand slot.
             eco.Tick(cfg.FactoryInterval);
@@ -403,8 +403,8 @@ namespace ChugHaul.Core.Tests
                 Is.EqualTo(DispatchResult.Ok));
             coins = state.Coins;
             DeliveryResult sale = eco.CompleteTrip(4);
-            Assert.That(sale.Total, Is.EqualTo(15)); // Food is worth 10, first slot pays 150%
-            Assert.That(state.Coins, Is.EqualTo(coins + 15));
+            Assert.That(sale.Total, Is.EqualTo(15 + cfg.FirstDeliveryBonus)); // Food is worth 10, first slot pays 150%
+            Assert.That(state.Coins, Is.EqualTo(coins + 15 + cfg.FirstDeliveryBonus));
             Assert.That(eco.Depot.Count(bucharest, food), Is.EqualTo(0));
             Assert.That(eco.Demand.FreeSlots(cluj, food), Is.EqualTo(cfg.DemandSlots - 1));
         }

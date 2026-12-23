@@ -58,6 +58,8 @@ namespace ChugHaul.Core
 
         public GrowthSystem Growth { get; }
 
+        public FirstDeliveries FirstDeliveries { get; } = new FirstDeliveries();
+
         public Terrain Terrain { get; }
 
         public MaintenanceSystem Maintenance { get; }
@@ -437,7 +439,7 @@ namespace ChugHaul.Core
                     $"Train on line {lineId} is not travelling.");
 
             Node destination = train.Destination;
-            DeliveryResult result = ComputeDelivery(train, destination, train.Cargo);
+            DeliveryResult result = ComputeDelivery(destination, train.Cargo);
 
             // Move the train first, so every listener below sees it at its destination.
             train.Cargo = Cargo.Empty;
@@ -476,7 +478,7 @@ namespace ChugHaul.Core
             if (train == null) throw new ArgumentNullException(nameof(train));
             if (destination == null) throw new ArgumentNullException(nameof(destination));
 
-            return ComputeDelivery(train, destination, load ?? Cargo.Empty);
+            return ComputeDelivery(destination, load ?? Cargo.Empty);
         }
 
         /// <summary>
@@ -484,11 +486,13 @@ namespace ChugHaul.Core
         /// depot state, tracks the effect of earlier wagons in local counters, and changes
         /// nothing. Both CompleteTrip and PreviewDelivery use it.
         /// </summary>
-        private DeliveryResult ComputeDelivery(Train train, Node destination, Cargo load)
+        private DeliveryResult ComputeDelivery(Node destination, Cargo load)
         {
             var wagons = new List<WagonDelivery>(load.Count);
             var accepted = new Dictionary<int, int>(); // cargo id -> wagons sold so far
             var stored = new Dictionary<int, int>();   // cargo id -> wagons stored so far
+            int otherCargos = CountPresent(destination, load) - 1;
+            int firstDeliveryBonus = 0;
 
             foreach (CargoType cargo in load)
             {
@@ -509,7 +513,10 @@ namespace ChugHaul.Core
                     {
                         float price = ApplyMultipliers(
                             cargo.BaseValue * config.PriceBySlots[free],
-                            train, destination, cargo);
+                            otherCargos);
+
+                        if (soldSoFar == 0 && !FirstDeliveries.IsUsed(destination, cargo))
+                            firstDeliveryBonus += config.FirstDeliveryBonus;
 
                         wagons.Add(new WagonDelivery(
                             cargo, (int)Math.Round(price), WagonOutcome.Sold, free));
@@ -530,16 +537,38 @@ namespace ChugHaul.Core
                 }
             }
 
-            return new DeliveryResult(wagons);
+            return new DeliveryResult(wagons, firstDeliveryBonus);
+        }
+
+        private int CountPresent(Node destination, Cargo load)
+        {
+            int present = 0;
+            foreach (CargoType wanted in Demand.WantedBy(destination))
+            {
+                int free = Demand.FreeSlots(destination, wanted);
+                if (free < config.DemandSlots || (free > 0 && Carries(load, wanted)))
+                    present++;
+            }
+            return present;
+        }
+
+        private static bool Carries(Cargo load, CargoType cargo)
+        {
+            foreach (CargoType wagon in load)
+            {
+                if (wagon.Id == cargo.Id) return true;
+            }
+            return false;
         }
 
         /// <summary>
-        /// The one place to add price multipliers (variety bonus, first-delivery bonus, ...).
-        /// Must stay pure: it is also called by PreviewDelivery. Returns the price unchanged for now.
+        /// The one place to add price multipliers (variety bonus, ...).
+        /// Must stay pure: it is also called by PreviewDelivery.
         /// </summary>
-        private float ApplyMultipliers(float price, Train train, Node destination, CargoType cargo)
+        private float ApplyMultipliers(float price, int otherCargos)
         {
-            return price;
+            float bonus = Math.Min(config.VarietyBonusMax, otherCargos * config.VarietyBonusPerCargo);
+            return (float)(price * (1f + bonus));
         }
 
         /// <summary>Makes a computed delivery real: fills demand slots and depots.</summary>
@@ -555,6 +584,7 @@ namespace ChugHaul.Core
                         if (freeBefore != wagon.FreeSlotsBefore)
                             throw new InvalidOperationException(
                                 "Delivery computation and demand state disagree.");
+                        FirstDeliveries.MarkUsed(destination, wagon.Cargo);
                         break;
                     }
                     case WagonOutcome.StoredInDepot:
