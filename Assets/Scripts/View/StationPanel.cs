@@ -38,10 +38,14 @@ namespace ChugHaul.View
         [Header("Summary")]
         [SerializeField] TMP_Text summaryText;
         [SerializeField] Button goButton;
+        [SerializeField] Button repeatButton;
+        [SerializeField] Toggle autoToggle;
         [SerializeField] Color unpaidColor = new Color(0.6f, 0.6f, 0.6f); // wagons that would earn nothing
 
         // Raised after every Go, so the HUD can explain a refusal.
         public event Action<DispatchResult> DispatchAttempted;
+
+        public event Action<MoveResult> MoveAttempted;
 
         // Raised when the player closes the panel (Esc or ×) or sends the train off, so the train can
         // be deselected. Not raised by Close() itself, which the bootstrap calls when something else
@@ -54,6 +58,7 @@ namespace ChugHaul.View
         IReadOnlyList<OfferItem> offer = Array.Empty<OfferItem>();
         readonly Dictionary<CargoType, int> chosen = new Dictionary<CargoType, int>();
         readonly List<(Node stop, Button button)> destinationButtons = new List<(Node, Button)>();
+        readonly List<Button> moveButtons = new List<Button>();
         readonly List<WagonRow> rows = new List<WagonRow>();
 
         public void Init(Economy economy)
@@ -61,6 +66,8 @@ namespace ChugHaul.View
             this.economy = economy;
             closeButton.onClick.AddListener(Dismiss);
             goButton.onClick.AddListener(Go);
+            if (repeatButton != null) repeatButton.onClick.AddListener(Repeat);
+            if (autoToggle != null) autoToggle.onValueChanged.AddListener(SetAuto);
             gameObject.SetActive(false);
         }
 
@@ -72,8 +79,10 @@ namespace ChugHaul.View
 
             title.text = $"Line {train.Line.Id}: at {train.CurrentStop.Name}";
             BuildDestinations();
+            BuildMoveButtons();
             gameObject.SetActive(true); // OnEnable subscribes to Core
             RefreshOffer();
+            RefreshAutoToggle();
         }
 
         public void Close()
@@ -95,6 +104,8 @@ namespace ChugHaul.View
             economy.Demand.DemandChanged += OnDemandChanged;
             economy.TrainDeparted += OnTrainDeparted;
             economy.TrainRepossessed += OnTrainRepossessed;
+            economy.TrainMoved += OnTrainMoved;
+            economy.AutoRepeatChanged += OnAutoRepeatChanged;
         }
 
         void OnDisable()
@@ -104,6 +115,8 @@ namespace ChugHaul.View
             economy.Demand.DemandChanged -= OnDemandChanged;
             economy.TrainDeparted -= OnTrainDeparted;
             economy.TrainRepossessed -= OnTrainRepossessed;
+            economy.TrainMoved -= OnTrainMoved;
+            economy.AutoRepeatChanged -= OnAutoRepeatChanged;
         }
 
         void Update()
@@ -136,6 +149,17 @@ namespace ChugHaul.View
         void OnTrainRepossessed(Train repossessed)
         {
             if (repossessed == train) Close();
+            else if (train != null) BuildMoveButtons();
+        }
+
+        void OnTrainMoved(Train moved, Line from)
+        {
+            if (moved == train) Open(train);
+        }
+
+        void OnAutoRepeatChanged(Train changed)
+        {
+            if (changed == train) RefreshAutoToggle();
         }
 
         // ---- Destination ----
@@ -167,6 +191,31 @@ namespace ChugHaul.View
             RefreshPreview();
         }
 
+        // ---- Move to another line ----
+
+        void BuildMoveButtons()
+        {
+            foreach (Button button in moveButtons) Destroy(button.gameObject);
+            moveButtons.Clear();
+
+            foreach (Line line in economy.GetMoveTargets(train.Line.Id))
+            {
+                Button button = Instantiate(destinationTemplate, destinationsParent);
+                button.gameObject.SetActive(true);
+                button.GetComponentInChildren<TMP_Text>().text = $"Move to line {line.Id}";
+
+                int targetId = line.Id;
+                button.onClick.AddListener(() => Move(targetId));
+                moveButtons.Add(button);
+            }
+        }
+
+        void Move(int lineId)
+        {
+            if (train == null) return;
+            MoveAttempted?.Invoke(economy.TryMoveTrain(train.Line.Id, lineId));
+        }
+
         // ---- Wagons ----
 
         void RefreshOffer()
@@ -194,6 +243,7 @@ namespace ChugHaul.View
             }
 
             RefreshPreview();
+            RefreshRepeatButton();
         }
 
         void Change(CargoType cargo, int delta)
@@ -290,6 +340,49 @@ namespace ChugHaul.View
             DispatchResult result = economy.TryDispatch(train.Line.Id, destination, BuildLoad());
             DispatchAttempted?.Invoke(result);
             // On Ok, Core raises TrainDeparted, which closes the panel.
+        }
+
+        void RefreshRepeatButton()
+        {
+            if (repeatButton == null) return;
+
+            TrainOrder preview = economy.PreviewRepeatOrder(train.Line.Id);
+            repeatButton.interactable = preview != null;
+
+            TMP_Text label = repeatButton.GetComponentInChildren<TMP_Text>();
+            if (label == null) return;
+
+            if (preview == null)
+            {
+                label.text = "Repeat last order";
+                return;
+            }
+
+            string count = preview.Load.Count switch
+            {
+                0 => "empty",
+                1 => "1 wagon",
+                _ => $"{preview.Load.Count} wagons"
+            };
+            label.text = $"Repeat: {preview.Destination.Name} ({count})";
+        }
+
+        void Repeat()
+        {
+            if (train == null) return;
+
+            DispatchResult result = economy.TryRepeatLastOrder(train.Line.Id);
+            DispatchAttempted?.Invoke(result);
+        }
+
+        void RefreshAutoToggle()
+        {
+            if (autoToggle != null) autoToggle.SetIsOnWithoutNotify(train.AutoRepeat);
+        }
+
+        void SetAuto(bool on)
+        {
+            if (train != null) economy.SetAutoRepeat(train.Line.Id, on);
         }
     }
 }

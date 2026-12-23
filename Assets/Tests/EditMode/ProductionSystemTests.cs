@@ -32,7 +32,7 @@ namespace ChugHaul.Core.Tests
             city = new Node(3, "City", 10, 0, demands: new[] { food, wood });
 
             network = new Network(new[] { farm, forest, city }, new Line[0]);
-            config = new EconomyConfig();
+            config = new EconomyConfig { IndustryInterval = 20f };
             depot = new DepotSystem(network, catalog, config);
             production = new ProductionSystem(network, depot, config);
         }
