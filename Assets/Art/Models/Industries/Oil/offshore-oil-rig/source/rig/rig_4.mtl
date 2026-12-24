@@ -1,0 +1,578 @@
+
+newmtl conquest_block-2_advanced_refined-2_metal-metal_plating
+Kd 0.3059 0.3057 0.3057
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/metal_plating.png
+
+newmtl conquest_block-1_basic_refined-3_wood-wooden_rail
+Kd 0.4120 0.3187 0.2297
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/1_basic_refined/3_wood/wooden_rail.png
+map_d tex/conquest/block/1_basic_refined/3_wood/wooden_rail_a.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-light_gray_painted_metal_plating
+Kd 0.2924 0.3137 0.3244
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/light_gray_painted_metal_plating.png
+
+newmtl conquest_block-7_tools-3_utility-ladder-ladder1
+Kd 0.3089 0.2725 0.2230
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/7_tools/3_utility/ladder/ladder1.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-pipe_black
+Kd 0.2127 0.1938 0.1881
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/pipe_black.png
+map_d tex/conquest/block/2_advanced_refined/2_metal/pipe_black_a.png
+
+newmtl minecraft_block-light_blue_concrete
+Kd 0.3908 0.3592 0.4991
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/minecraft/block/light_blue_concrete.png
+
+newmtl conquest_block-4_furniture-3_wood-oak_wood_desk_topbottom
+Kd 0.3130 0.2515 0.1906
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/4_furniture/3_wood/oak_wood_desk_topbottom.png
+
+newmtl conquest_block-7_tools-3_utility-ladder-ladder
+Kd 0.3261 0.2763 0.2088
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/7_tools/3_utility/ladder/ladder.png
+
+newmtl conquest_block-2_advanced_refined-1_stone-3_marble-travertine_column_topbottom
+Kd 0.7343 0.6976 0.6509
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/1_stone/3_marble/travertine_column_topbottom.png
+
+newmtl conquest_block-1_basic_refined-3_wood-tarred_oak_wood_beam
+Kd 0.3230 0.2591 0.1822
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/1_basic_refined/3_wood/tarred_oak_wood_beam.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-metal_stairs
+Kd 0.2516 0.2226 0.1844
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/metal_stairs.png
+map_d tex/conquest/block/2_advanced_refined/2_metal/metal_stairs_a.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-metal_scaffolding-bottom
+Kd 0.2704 0.2011 0.1979
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/metal_scaffolding/bottom.png
+map_d tex/conquest/block/2_advanced_refined/2_metal/metal_scaffolding/bottom_a.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-metal_scaffolding-top_underside
+Kd 0.2932 0.2109 0.2068
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/metal_scaffolding/top_underside.png
+map_d tex/conquest/block/2_advanced_refined/2_metal/metal_scaffolding/top_underside_a.png
+
+newmtl minecraft_block-light_gray_concrete
+Kd 0.5792 0.5090 0.4599
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/minecraft/block/light_gray_concrete.png
+
+newmtl conquest_block-4_furniture-3_wood-oak_wood_desk_legs
+Kd 0.2991 0.2421 0.1828
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/4_furniture/3_wood/oak_wood_desk_legs.png
+map_d tex/conquest/block/4_furniture/3_wood/oak_wood_desk_legs_a.png
+
+newmtl minecraft_block-cyan_concrete
+Kd 0.2268 0.2233 0.2155
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/minecraft/block/cyan_concrete.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-metal_scaffolding-ladder
+Kd 0.3243 0.2331 0.2294
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/metal_scaffolding/ladder.png
+map_d tex/conquest/block/2_advanced_refined/2_metal/metal_scaffolding/ladder_a.png
+
+newmtl conquest_block-1_basic_refined-3_wood-tarred_oak_wood_beam_top
+Kd 0.3208 0.2571 0.1787
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/1_basic_refined/3_wood/tarred_oak_wood_beam_top.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-red_painted_metal_plating
+Kd 0.3087 0.0728 0.0724
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/red_painted_metal_plating.png
+
+newmtl minecraft_block-white_concrete
+Kd 0.6985 0.6788 0.6625
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/minecraft/block/white_concrete.png
+
+newmtl conquest_block-2_advanced_refined-7_wood-1_painted-brown_painted_planks
+Kd 0.2046 0.1778 0.1517
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/7_wood/1_painted/brown_painted_planks.png
+
+newmtl conquest_block-1_basic_refined-3_wood-ash_wood_planks
+Kd 0.3756 0.3326 0.2919
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/1_basic_refined/3_wood/ash_wood_planks.png
+
+newmtl conquest_block-4_furniture-3_wood-oak_wood_desk_sides
+Kd 0.2989 0.2415 0.1833
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/4_furniture/3_wood/oak_wood_desk_sides.png
+
+newmtl conquest_block-2_advanced_refined-1_stone-5_sandstone-dark_sandstone_plinth
+Kd 0.5245 0.4247 0.3171
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/1_stone/5_sandstone/dark_sandstone_plinth.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-iron_artillery_vertical
+Kd 0.2088 0.1820 0.1562
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/iron_artillery_vertical.png
+
+newmtl conquest_block-3_decoration-2_metal-cell_bars
+Kd 0.3291 0.3102 0.3102
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/3_decoration/2_metal/cell_bars.png
+map_d tex/conquest/block/3_decoration/2_metal/cell_bars_a.png
+
+newmtl conquest_block-4_furniture-3_wood-clothes_hanger-keys1
+Kd 0.2748 0.2675 0.2524
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/4_furniture/3_wood/clothes_hanger/keys1.png
+map_d tex/conquest/block/4_furniture/3_wood/clothes_hanger/keys1_a.png
+
+newmtl conquest_block-1_basic_refined-3_wood-wicker_fence_1
+Kd 0.2540 0.2039 0.1754
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/1_basic_refined/3_wood/wicker_fence_1.png
+map_d tex/conquest/block/1_basic_refined/3_wood/wicker_fence_1_a.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-pipe_green
+Kd 0.2502 0.3808 0.2568
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/pipe_green.png
+map_d tex/conquest/block/2_advanced_refined/2_metal/pipe_green_a.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-iron_grate
+Kd 0.3734 0.3316 0.3314
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/iron_grate.png
+map_d tex/conquest/block/2_advanced_refined/2_metal/iron_grate_a.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-gray_shipping_container
+Kd 0.2339 0.2228 0.2150
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/gray_shipping_container.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-old_iron_block_straight
+Kd 0.2530 0.2234 0.1947
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/old_iron_block_straight.png
+
+newmtl conquest_block-1_basic_refined-3_wood-tarred_spruce_wood_beam
+Kd 0.2424 0.2021 0.1537
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/1_basic_refined/3_wood/tarred_spruce_wood_beam.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-blue_office_door_bottom
+Kd 0.2069 0.2229 0.2838
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/blue_office_door_bottom.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-iron_artillery_block
+Kd 0.2134 0.1915 0.1693
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/iron_artillery_block.png
+
+newmtl minecraft_block-gray_concrete
+Kd 0.3136 0.3025 0.3035
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/minecraft/block/gray_concrete.png
+
+newmtl minecraft_block-stripped_acacia_log
+Kd 0.4352 0.2760 0.1894
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/minecraft/block/stripped_acacia_log.png
+
+newmtl conquest_block-1_basic_refined-3_wood-wicker_fence
+Kd 0.2739 0.2180 0.1873
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/1_basic_refined/3_wood/wicker_fence.png
+map_d tex/conquest/block/1_basic_refined/3_wood/wicker_fence_a.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-iron_artillery_horizontal
+Kd 0.2088 0.1820 0.1561
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/iron_artillery_horizontal.png
+
+newmtl conquest_block-2_advanced_refined-7_wood-1_painted-white_painted_shutters
+Kd 0.5380 0.5380 0.5380
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/7_wood/1_painted/white_painted_shutters.png
+
+newmtl conquest_block-1_basic_refined-1_stone-5_sandstone-large_tan_sandstone_block_topbottom
+Kd 0.5241 0.4198 0.3132
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/1_basic_refined/1_stone/5_sandstone/large_tan_sandstone_block_topbottom.png
+
+newmtl conquest_block-3_decoration-2_metal-iron_door_knob
+Kd 0.3829 0.3568 0.3356
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/3_decoration/2_metal/iron_door_knob.png
+map_d tex/conquest/block/3_decoration/2_metal/iron_door_knob_a.png
+
+newmtl conquest_block-4_furniture-3_wood-small_bench_topbottom
+Kd 0.2600 0.1988 0.1523
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/4_furniture/3_wood/small_bench_topbottom.png
+
+newmtl minecraft_block-green_concrete
+Kd 0.2841 0.3553 0.2544
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/minecraft/block/green_concrete.png
+
+newmtl conquest_block-4_furniture-3_wood-small_bench
+Kd 0.2882 0.2293 0.1759
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/4_furniture/3_wood/small_bench.png
+map_d tex/conquest/block/4_furniture/3_wood/small_bench_a.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-pipe_blue
+Kd 0.2469 0.2623 0.3517
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/pipe_blue.png
+map_d tex/conquest/block/2_advanced_refined/2_metal/pipe_blue_a.png
+
+newmtl conquest_block-3_decoration-2_metal-dark_wrought_iron_fence_middle
+Kd 0.2133 0.1978 0.1962
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/3_decoration/2_metal/dark_wrought_iron_fence_middle.png
+map_d tex/conquest/block/3_decoration/2_metal/dark_wrought_iron_fence_middle_a.png
+
+newmtl conquest_block-2_advanced_refined-6_glass-limestone_gothic_window
+Kd 0.3048 0.2803 0.2528
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/6_glass/limestone_gothic_window.png
+map_d tex/conquest/block/2_advanced_refined/6_glass/limestone_gothic_window_a.png
+
+newmtl minecraft_block-stripped_spruce_log
+Kd 0.3542 0.2979 0.2258
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/minecraft/block/stripped_spruce_log.png
+
+newmtl conquest_block-4_furniture-3_wood-clothes_hanger-greencoat
+Kd 0.2331 0.1770 0.1369
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/4_furniture/3_wood/clothes_hanger/greencoat.png
+map_d tex/conquest/block/4_furniture/3_wood/clothes_hanger/greencoat_a.png
+
+newmtl conquest_block-4_furniture-3_wood-clothes_hanger-cloak3
+Kd 0.4250 0.3759 0.3375
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/4_furniture/3_wood/clothes_hanger/cloak3.png
+map_d tex/conquest/block/4_furniture/3_wood/clothes_hanger/cloak3_a.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-blue_painted_metal_plating
+Kd 0.1394 0.1670 0.2810
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/blue_painted_metal_plating.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-steel_grating
+Kd 0.2717 0.2763 0.2689
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/steel_grating.png
+
+newmtl conquest_block-1_basic_refined-1_stone-4_marble-travertine_slab_topbottom
+Kd 0.7780 0.7466 0.6956
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/1_basic_refined/1_stone/4_marble/travertine_slab_topbottom.png
+
+newmtl minecraft_block-stripped_dark_oak_log
+Kd 0.1873 0.1793 0.1504
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/minecraft/block/stripped_dark_oak_log.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-pipe_red
+Kd 0.3909 0.2260 0.2337
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/pipe_red.png
+map_d tex/conquest/block/2_advanced_refined/2_metal/pipe_red_a.png
+
+newmtl conquest_block-4_furniture-3_wood-clothes_hanger-wood
+Kd 0.3044 0.2445 0.1846
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/4_furniture/3_wood/clothes_hanger/wood.png
+
+newmtl conquest_block-2_advanced_refined-6_glass-wooden_window_frame_top
+Kd 0.2683 0.2228 0.1958
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/6_glass/wooden_window_frame_top.png
+map_d tex/conquest/block/2_advanced_refined/6_glass/wooden_window_frame_top_a.png
+
+newmtl conquest_block-1_basic_refined-3_wood-spruce-rustic_spruce_wood_planks
+Kd 0.2661 0.2290 0.1866
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/1_basic_refined/3_wood/spruce/rustic_spruce_wood_planks.png
+
+newmtl conquest_block-1_basic_refined-3_wood-oak-oak_platform
+Kd 0.3002 0.2429 0.1847
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/1_basic_refined/3_wood/oak/oak_platform.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-pipe
+Kd 0.4414 0.4079 0.3957
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/pipe.png
+map_d tex/conquest/block/2_advanced_refined/2_metal/pipe_a.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-steel_beam
+Kd 0.3506 0.3502 0.3505
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/steel_beam.png
+map_d tex/conquest/block/2_advanced_refined/2_metal/steel_beam_a.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-prison_door_bottom
+Kd 0.2178 0.2056 0.2045
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/prison_door_bottom.png
+map_d tex/conquest/block/2_advanced_refined/2_metal/prison_door_bottom_a.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-blue_shipping_container
+Kd 0.1502 0.2316 0.2581
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/blue_shipping_container.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-prison_door_top
+Kd 0.2324 0.2200 0.2190
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/prison_door_top.png
+map_d tex/conquest/block/2_advanced_refined/2_metal/prison_door_top_a.png
+
+newmtl conquest_block-3_decoration-2_metal-dark_wrought_iron_fence
+Kd 0.2095 0.1932 0.1917
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/3_decoration/2_metal/dark_wrought_iron_fence.png
+map_d tex/conquest/block/3_decoration/2_metal/dark_wrought_iron_fence_a.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-white_painted_metal_plating
+Kd 0.5913 0.5855 0.5760
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/white_painted_metal_plating.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-metal_scaffolding-inner
+Kd 0.2985 0.2141 0.2035
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/metal_scaffolding/inner.png
+map_d tex/conquest/block/2_advanced_refined/2_metal/metal_scaffolding/inner_a.png
+
+newmtl conquest_block-9_organic-1_wood-beech_log
+Kd 0.5255 0.4969 0.4698
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/9_organic/1_wood/beech_log.png
+
+newmtl minecraft_block-purpur_block
+Kd 0.2223 0.2199 0.2129
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/minecraft/block/purpur_block.png
+
+newmtl conquest_block-2_advanced_refined-8_concrete-caution_stripes
+Kd 0.3153 0.2598 0.1395
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/8_concrete/caution_stripes.png
+
+newmtl minecraft_block-yellow_concrete
+Kd 0.6438 0.4977 0.3433
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/minecraft/block/yellow_concrete.png
+
+newmtl minecraft_block-grindstone_side
+Kd 0.5310 0.5155 0.4979
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/minecraft/block/grindstone_side.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-yellow_shipping_container
+Kd 0.3512 0.3021 0.1566
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/yellow_shipping_container.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-white_shipping_container
+Kd 0.4454 0.4341 0.4265
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/white_shipping_container.png
+
+newmtl conquest_block-2_advanced_refined-6_glass-wooden_mullion_window
+Kd 0.2386 0.1974 0.1733
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/6_glass/wooden_mullion_window.png
+map_d tex/conquest/block/2_advanced_refined/6_glass/wooden_mullion_window_a.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-old_iron_block
+Kd 0.2570 0.2279 0.1994
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/old_iron_block.png
+
+newmtl conquest_block-2_advanced_refined-3_plaster-red_stucco
+Kd 0.5229 0.2282 0.1982
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/3_plaster/red_stucco.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-office_door_bottom
+Kd 0.2763 0.2767 0.2756
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/office_door_bottom.png
+
+newmtl conquest_block-4_furniture-3_wood-clothes_hanger-coathook
+Kd 0.3044 0.2447 0.1885
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/4_furniture/3_wood/clothes_hanger/coathook.png
+map_d tex/conquest/block/4_furniture/3_wood/clothes_hanger/coathook_a.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-metal_grate
+Kd 0.2516 0.2226 0.1844
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/metal_grate.png
+map_d tex/conquest/block/2_advanced_refined/2_metal/metal_grate_a.png
+
+newmtl conquest_block-1_basic_refined-3_wood-ash_wood_beam
+Kd 0.4478 0.3938 0.3471
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/1_basic_refined/3_wood/ash_wood_beam.png
+
+newmtl conquest_block-7_tools-3_utility-spoked_wooden_wheel
+Kd 0.3772 0.2658 0.2057
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/7_tools/3_utility/spoked_wooden_wheel.png
+map_d tex/conquest/block/7_tools/3_utility/spoked_wooden_wheel_a.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-rusted_cross_hatched_metal_plating
+Kd 0.3293 0.2806 0.2479
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/rusted_cross_hatched_metal_plating.png
+
+newmtl minecraft_block-gray_glazed_terracotta
+Kd 0.3547 0.3486 0.3430
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/minecraft/block/gray_glazed_terracotta.png
+
+newmtl conquest_block-2_advanced_refined-3_plaster-plastered_travertine_tracery
+Kd 0.7111 0.6677 0.6059
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/3_plaster/plastered_travertine_tracery.png
+
+newmtl conquest_block-2_advanced_refined-1_stone-3_marble-travertine_column
+Kd 0.6324 0.5923 0.5474
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/1_stone/3_marble/travertine_column.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-red_shipping_container
+Kd 0.3163 0.1465 0.1415
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/red_shipping_container.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-pipe_yellow
+Kd 0.4276 0.4241 0.1954
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/pipe_yellow.png
+map_d tex/conquest/block/2_advanced_refined/2_metal/pipe_yellow_a.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-blue_office_door_top
+Kd 0.2198 0.2355 0.2974
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/blue_office_door_top.png
+map_d tex/conquest/block/2_advanced_refined/2_metal/blue_office_door_top_a.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-corrugated_metal
+Kd 0.2904 0.2863 0.2745
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/corrugated_metal.png
+
+newmtl minecraft_block-polished_basalt_top
+Kd 0.2960 0.2727 0.2439
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/minecraft/block/polished_basalt_top.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-metal_scaffolding-tower_side
+Kd 0.2766 0.1957 0.1930
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/metal_scaffolding/tower_side.png
+map_d tex/conquest/block/2_advanced_refined/2_metal/metal_scaffolding/tower_side_a.png
+
+newmtl conquest_block-1_basic_refined-3_wood-oak-oak_platform_top
+Kd 0.3198 0.2565 0.1948
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/1_basic_refined/3_wood/oak/oak_platform_top.png
+
+newmtl conquest_block-4_furniture-3_wood-clothes_hanger-keys2
+Kd 0.2436 0.2380 0.2255
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/4_furniture/3_wood/clothes_hanger/keys2.png
+map_d tex/conquest/block/4_furniture/3_wood/clothes_hanger/keys2_a.png
+
+newmtl minecraft_block-spruce_planks
+Kd 0.2319 0.2077 0.1733
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/minecraft/block/spruce_planks.png
+
+newmtl conquest_block-1_basic_refined-3_wood-mallorn_wood_beam
+Kd 0.4957 0.4444 0.4015
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/1_basic_refined/3_wood/mallorn_wood_beam.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-cross_hatched_metal_plating
+Kd 0.3093 0.3054 0.2974
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/cross_hatched_metal_plating.png
+
+newmtl minecraft_block-grindstone_pivot
+Kd 0.4756 0.4680 0.4610
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/minecraft/block/grindstone_pivot.png
+
+newmtl conquest_block-2_advanced_refined-3_plaster-white_plaster
+Kd 0.8026 0.7682 0.6974
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/3_plaster/white_plaster.png
+
+newmtl minecraft_block-grindstone_round
+Kd 0.6671 0.6532 0.6395
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/minecraft/block/grindstone_round.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-red_painted_steel_beam
+Kd 0.4360 0.1911 0.1345
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/red_painted_steel_beam.png
+map_d tex/conquest/block/2_advanced_refined/2_metal/red_painted_steel_beam_a.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-office_door_top
+Kd 0.2805 0.2806 0.2799
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/office_door_top.png
+
+newmtl conquest_block-2_advanced_refined-2_metal-green_shipping_container
+Kd 0.2103 0.2255 0.1545
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/2_metal/green_shipping_container.png
+
+newmtl conquest_block-2_advanced_refined-7_wood-1_painted-white_painted_planks
+Kd 0.4645 0.4770 0.4478
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/2_advanced_refined/7_wood/1_painted/white_painted_planks.png
+
+newmtl minecraft_block-polished_basalt_side
+Kd 0.2488 0.2264 0.2060
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/minecraft/block/polished_basalt_side.png
+
+newmtl conquest_block-9_organic-1_wood-orange_pine_log
+Kd 0.4526 0.3447 0.2719
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/9_organic/1_wood/orange_pine_log.png
+
+newmtl conquest_block-4_furniture-3_wood-clothes_hanger-darkcoathat
+Kd 0.2731 0.2434 0.2071
+Ks 0.0000 0.0000 0.0000
+map_Kd tex/conquest/block/4_furniture/3_wood/clothes_hanger/darkcoathat.png
+map_d tex/conquest/block/4_furniture/3_wood/clothes_hanger/darkcoathat_a.png
