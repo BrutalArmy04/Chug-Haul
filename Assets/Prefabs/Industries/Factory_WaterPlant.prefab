@@ -43,7 +43,7 @@ GameObject:
   - component: {fileID: 1366097836246955135}
   - component: {fileID: 6131933509417401763}
   m_Layer: 0
-  m_Name: Industry_WaterPlant
+  m_Name: Factory_WaterPlant
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
