@@ -27,7 +27,7 @@ Every external asset used in the project, with source, author and license.
 | `Assets/Art/Models/Industries/Wood/WoodPile_8ueXsvnRjC1` | "Wood Pile" (OBJ) | https://poly.pizza/m/8ueXsvnRjC1 | K H (Kash) (via Poly Pizza) | CC BY 3.0 | Used in `Industry_Forest` prefab |
 | `Assets/Art/Models/Industries/Wood/Sawmill.fbx` | "Sawmill" / "Sawmill Saw" | https://poly.pizza/m/suqpa3jKWg | Quaternius (via Poly Pizza) | Public Domain (CC0) | Used in `Industry_Forest` prefab |
 | `Assets/Art/Models/Industries/Wood/FactoryKit` & `Conveyor_Belt` | Factory Kit (3.0) (1 May 2026) | https://kenney.nl | Kenney (www.kenney.nl) | CC0 1.0 (public domain) | Created `Conveyor_Belt` prefab from Factory Kit |
-| `Assets/Art/Models/Industries/Factories/factory` | "Factory" | https://sketchfab.com/3d-models/factory-7ac166a863674a818261ba0bb1769af7 | BONOMI STUDIO (via Sketchfab) | CC BY 4.0 (Attribution 4.0) | Used in `Factory_Food` prefab |
+| `Assets/Art/Models/Industries/Factories/Food` | "Factory" | https://sketchfab.com/3d-models/factory-7ac166a863674a818261ba0bb1769af7 | BONOMI STUDIO (via Sketchfab) | CC BY 4.0 (Attribution 4.0) | Used in `Factory_Food` prefab |
 | `Assets/Art/Models/Bridge/MetalBridge_on7Ou` | "Metal Bridge" | https://skfb.ly/on7Ou | Vladyslav Holhanov (Sketchfab) | CC BY 4.0 (Attribution 4.0) | Used in `Bridge_L1.7` prefab (`Assets/Prefabs/Environment/Bridge_L1.7`) |
 | `Assets/Art/Models/Water/MaidensTower_37f245` | "Maiden's Tower" | https://sketchfab.com/3d-models/maidens-tower-37f24564b1c446e7b2e99d5ae635ceda | Erbay Çelik (Sketchfab) | CC BY 4.0 (Attribution 4.0) | modified the model and created `RiverB` and `Island_B` prefabs from it |
 | `Assets/Art/Models/Water/LowPolyForest_oq6IA` | "Free Low Poly Forest" | https://skfb.ly/oq6IA | purepoly (Sketchfab) | CC BY 4.0 (Attribution 4.0) | Used in `Forest_Patch_L` prefab (`Assets/Prefabs/Environment/Forest_Patch_L`) |
@@ -40,6 +40,11 @@ Every external asset used in the project, with source, author and license.
 | `Assets/Art/Models/People/Fitz_Character`| "[Low Poly] Fitz Character" | https://skfb.ly/ouYtF | danceim | CC BY 4.0 (Attribution 4.0) | Created `PeopleB` prefab |
 | `Assets/Art/Models/People/Protesters`| "Angry Mob of Protesters posed (and animated)" | https://skfb.ly/puAuO | Jungle Jim | CC BY 4.0 (Attribution 4.0) | Removed some protesters and signboards and created `PeopleC` prefab |
 | `Assets/Art/Models/People/Characters_By_Quaternius` | Posed Background Characters by @Quaternius | https://quaternius.com (https://www.patreon.com/quaternius) | Quaternius | CC0 1.0 (public domain) | Created `PeopleD` & `PeopleE`|
+| `Assets/Art/Models/Industries/Factories/Sawmill/woodland-sawmill-rpg-games` | "Woodland Sawmill - RPG Games" | https://sketchfab.com/3d-models/woodland-sawmill-rpg-games-5363d56bb57a41d3853c42faa638362a | bohdan.cooperation (via Sketchfab) | CC BY 4.0 (Attribution 4.0) | Used in `Factory_Sawmill` prefab |
+| `Assets/Art/Models/Industries/Factories/Sawmill/low-poly-sawmill` | "Low Poly Sawmill" | https://sketchfab.com/3d-models/low-poly-sawmill-12fca67ff61f41ce8d3c390143fc5fc3 | REDIZIT (via Sketchfab) | CC BY 4.0 (Attribution 4.0) | Used in `Factory_Sawmill` prefab |
+| `Assets/Art/Models/Industries/Factories/Sawmill/sawmill-fbx` | "Sawmill_FBX" | https://sketchfab.com/3d-models/sawmill-fbx-2fc9b818d97741a29c6e6f4d66794592 | Laikaios (via Sketchfab) | CC BY 4.0 (Attribution 4.0) | Used in `Factory_Sawmill` prefab |
+| `Assets/Art/Models/Industries/Factories/Sawmill/lumberjacks-wooden-toy` | "Lumberjacks Wooden Toy" | https://sketchfab.com/3d-models/lumberjacks-wooden-toy-5c66b02bf3b7413dbc3a8e6ad17271f6 | trinityscsp (via Sketchfab) | CC BY 4.0 (Attribution 4.0) | Used in `Factory_Sawmill` prefab |
+| `Assets/Art/Models/Industries/Factories/Sawmill/wood-pile-prop-shooting-game-lowpoly` | "Wood Pile Prop Shooting Game Lowpoly" | https://sketchfab.com/3d-models/wood-pile-prop-shooting-game-lowpoly-04d22ab1931345b58768a365c568cb29 | 00amza (via Sketchfab) | CC BY 4.0 (Attribution 4.0) | Used in `Factory_Sawmill` prefab |
 
 ## UI icons
 
