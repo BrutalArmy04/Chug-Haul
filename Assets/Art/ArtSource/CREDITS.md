@@ -40,6 +40,7 @@ Every external asset used in the project, with source, author and license.
 | `Assets/Art/Models/People/Fitz_Character`| "[Low Poly] Fitz Character" | https://skfb.ly/ouYtF | danceim | CC BY 4.0 (Attribution 4.0) | Created `PeopleB` prefab |
 | `Assets/Art/Models/People/Protesters`| "Angry Mob of Protesters posed (and animated)" | https://skfb.ly/puAuO | Jungle Jim | CC BY 4.0 (Attribution 4.0) | Removed some protesters and signboards and created `PeopleC` prefab |
 | `Assets/Art/Models/People/Characters_By_Quaternius` | Posed Background Characters by @Quaternius | https://quaternius.com (https://www.patreon.com/quaternius) | Quaternius | CC0 1.0 (public domain) | Created `PeopleD` & `PeopleE`|
+| `Assets/Art/Models/Industries/Factories/Steel/factory-lowpoly-free` | Factory lowpoly free | https://sketchfab.com/3d-models/factory-lowpoly-free-0a8f602a4714400f9f66365ded7a9215 | juro.bednarik | CC BY 4.0 | Used for the `Factory_Steel` prefab |
 
 ## UI icons
 
@@ -55,6 +56,7 @@ Every external asset used in the project, with source, author and license.
 | `Assets/Textures/UI/Cargo` (`water tank`) | Water tank icon | https://game-icons.net/1x1/delapouite/water-tank.html#download | Delapouite | CC BY 3.0 | Added colours and used as extra water tank UI icon |
 | `Assets/Textures/UI/Cargo` (`wood`) | Wood Pile icon | https://game-icons.net/1x1/delapouite/wood-pile.html#download | Delapouite | CC BY 3.0 | Added colours and used as logs cargo UI icon |
 | `Assets/Textures/UI/LevelUp` (`round-star`) | Round star icon | https://game-icons.net/1x1/delapouite/round-star.html | Delapouite | CC BY 3.0 | Used as sparkle particle texture for the city level-up effect |
+| `Assets/Textures/UI/Cargo` (`steel`) | Melting metal icon | https://game-icons.net/1x1/delapouite/melting-metal.html | Delapouite | CC BY 3.0 | Used as steel cargo UI icon |
 
 ## Map
 
