@@ -5,8 +5,7 @@ using ChugHaul.Core;
 
 namespace ChugHaul.View
 {
-    // TEMPORARY: sandbox only. Stefan's GameBootstrap replaces this in the main scene.
-    public class SandboxBootstrap : MonoBehaviour
+    public class GameBootstrap : MonoBehaviour
     {
         [SerializeField] NodeSpawner nodeSpawner; // the art for each node kind, and its production feedback
         [SerializeField] GameObject lineClickablePrefab;
@@ -52,8 +51,6 @@ namespace ChugHaul.View
             economy.TrainBought += SpawnTrain;
             economy.TrainRepossessed += RemoveTrain;
             economy.TrainMoved += RenameTrain;
-            economy.TrainDeparted += OnTestDeparted;  // TEMPORARY test
-            economy.TrainArrived += OnTestArrived;    // TEMPORARY test
 
             hud.Init(state, economy);
 
@@ -110,35 +107,19 @@ namespace ChugHaul.View
             else buyPrompt.Close();
         }
 
-        // ---- TEMPORARY test keys: sandbox only (Stefan's GameBootstrap won't have them). ----
         // M: +500 coins.
-        // F: cap the frame rate at 30 / 144 FPS. Every trip logs how long it took.
         // X: game speed 1x / 5x (production takes 10 s a unit).
-        readonly Dictionary<Train, float> testDepartures = new Dictionary<Train, float>();
-
-        void OnTestDeparted(Train train) => testDepartures[train] = Time.time;
-
-        void OnTestArrived(Train train, DeliveryResult result)
-        {
-            if (testDepartures.TryGetValue(train, out float start))
-                Debug.Log($"[test] Line {train.Line.Id}: trip to {train.CurrentStop.Name} took {Time.time - start:F2} s (FPS cap {Application.targetFrameRate})");
-        }
-
         void Update()
         {
             var keyboard = Keyboard.current;
-            if (keyboard == null || economy == null) return;
+            if (!Debug.isDebugBuild || keyboard == null || economy == null || QuitDialog.IsOpen) return;
 
             if (keyboard.mKey.wasPressedThisFrame)
                 state.Earn(500);
 
-            if (keyboard.fKey.wasPressedThisFrame)
-                Application.targetFrameRate = Application.targetFrameRate == 30 ? 144 : 30;
-
             if (keyboard.xKey.wasPressedThisFrame)
                 Time.timeScale = Time.timeScale > 1f ? 1f : 5f;
         }
-        // ---- end of TEMPORARY test keys ----
 
         void OnDestroy()
         {
@@ -148,10 +129,8 @@ namespace ChugHaul.View
                 economy.TrainBought -= SpawnTrain;
                 economy.TrainRepossessed -= RemoveTrain;
                 economy.TrainMoved -= RenameTrain;
-                economy.TrainDeparted -= OnTestDeparted;  // TEMPORARY test
-                economy.TrainArrived -= OnTestArrived;    // TEMPORARY test
             }
-            Time.timeScale = 1f;                          // TEMPORARY test (X key)
+            if (Debug.isDebugBuild) Time.timeScale = 1f;
             if (selection != null)
             {
                 selection.SelectionChanged -= OnSelectionChanged;
