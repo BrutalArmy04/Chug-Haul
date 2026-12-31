@@ -7,7 +7,7 @@ Every external asset used in the project, with source, author and license.
 | Files / folders in the project | Asset | Source URL | Author | License | Changes made by the team |
 |---|---|---|---|---|---|
 | `Assets/Art/Models/Kenney/TrainKit` | Train Kit (100 files) | https://kenney.nl/assets/train-kit | Kenney | CC0 1.0 (public domain) | Scaled, grouped into prefabs |
-| `Assets/Art/Models/Kenney/IndustrialKit` | City Kit (Industrial) (40 files) | https://kenney.nl/assets/city-kit-industrial | Kenney | CC0 1.0 (public domain) | Scaled, arranged into city prefabs; `chimney-small` used in `Industry_WaterPlant` |
+| `Assets/Art/Models/Kenney/IndustrialKit` | City Kit (Industrial) (40 files) | https://kenney.nl/assets/city-kit-industrial | Kenney | CC0 1.0 (public domain) | Scaled, arranged into city prefabs; `chimney-small` used in `Factory_WaterPlant` |
 | `Assets/Art/Models/Kenney/NatureKit` | Nature Kit (330 files) | https://kenney.nl/assets/nature-kit | Kenney | CC0 1.0 (public domain) | Scaled, grouped into forest prefabs; trees used in `Industry_Forest` |
 | `Assets/Art/Models/Coin` | "Coin" (FBX/GLTF, 18 Aug 2021) | https://poly.pizza/m/QHZtj94fvh | Quaternius (https://poly.pizza/u/Quaternius) | Public Domain (CC0) | Scaled, rotated, new material (Coin) |
 | `Assets/Textures/Mountain/Grass` | Grass 005 (2 Feb 2025) | https://ambientcg.com/view?id=Grass005 | ambientCG | CC0 1.0 (public domain) | Applied to hill and mountain materials |
@@ -21,8 +21,8 @@ Every external asset used in the project, with source, author and license.
 | `Assets/Art/Models/Industries/Farm/FarmBuildingPack` | Farm Buildings Pack | https://quaternius.com/packs/farmbuildings.html | Quaternius (https://www.patreon.com/quaternius) | CC0 1.0 (public domain) | Used in `Industry_Farm` prefab |
 | `Assets/Art/Models/Industries/Farm/Tractor_5TGoA5N14c5` | "Tractor" (OBJ) | https://poly.pizza/m/5TGoA5N14c5 | Poly by Google (via Poly Pizza) | CC BY 3.0 | Used in `Industry_Farm` prefab |
 | `Assets/Art/Models/Industries/Farm/FieldOfWheat_cNX9BRNG6ep` | "Field of wheat" (OBJ) | https://poly.pizza/m/eWhaaKNh755 | Poly by Google (via Poly Pizza) | CC BY 3.0 | Used in `Industry_Farm` prefab |
-| `Assets/Art/Models/Industries/Water/TreatmentPlant_cQw7-Eqpmok` | "Очистительный комплекс" (OBJ) | https://poly.pizza/m/cQw7-Eqpmok | Компания Экосервис (via Poly Pizza) | CC BY 3.0 | Used in `Industry_WaterPlant` prefab |
-| `Assets/Art/Models/Industries/Water/WaterTower_9ula4286qq1` | "Water tower" | https://poly.pizza/m/9ula4286qq1 | Poly by Google (via Poly Pizza) | CC BY 3.0 | Used in `Industry_WaterPlant` prefab |
+| `Assets/Art/Models/Industries/Water/TreatmentPlant_cQw7-Eqpmok` | "Очистительный комплекс" (OBJ) | https://poly.pizza/m/cQw7-Eqpmok | Компания Экосервис (via Poly Pizza) | CC BY 3.0 | Used in `Factory_WaterPlant` prefab |
+| `Assets/Art/Models/Industries/Water/WaterTower_9ula4286qq1` | "Water tower" | https://poly.pizza/m/9ula4286qq1 | Poly by Google (via Poly Pizza) | CC BY 3.0 | Used in `Factory_WaterPlant` prefab |
 | `Assets/Art/Models/Industries/Coal/MiningCave` | 3D scene of mine | https://skfb.ly/oSBsz | Alex | CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/) | Used in `Industry_Ore` prefab |
 | `Assets/Art/Models/Industries/Wood/WoodPile_8ueXsvnRjC1` | "Wood Pile" (OBJ) | https://poly.pizza/m/8ueXsvnRjC1 | K H (Kash) (via Poly Pizza) | CC BY 3.0 | Used in `Industry_Forest` prefab |
 | `Assets/Art/Models/Industries/Wood/Sawmill.fbx` | "Sawmill" / "Sawmill Saw" | https://poly.pizza/m/suqpa3jKWg | Quaternius (via Poly Pizza) | Public Domain (CC0) | Used in `Industry_Forest` prefab |
@@ -40,6 +40,12 @@ Every external asset used in the project, with source, author and license.
 | `Assets/Art/Models/People/Fitz_Character`| "[Low Poly] Fitz Character" | https://skfb.ly/ouYtF | danceim | CC BY 4.0 (Attribution 4.0) | Created `PeopleB` prefab |
 | `Assets/Art/Models/People/Protesters`| "Angry Mob of Protesters posed (and animated)" | https://skfb.ly/puAuO | Jungle Jim | CC BY 4.0 (Attribution 4.0) | Removed some protesters and signboards and created `PeopleC` prefab |
 | `Assets/Art/Models/People/Characters_By_Quaternius` | Posed Background Characters by @Quaternius | https://quaternius.com (https://www.patreon.com/quaternius) | Quaternius | CC0 1.0 (public domain) | Created `PeopleD` & `PeopleE`|
+| `Assets/Art/Models/Industries/Water/mountain-and-lake` | "mountain and lake" | https://sketchfab.com/3d-models/mountain-and-lake-58855f4fb0f44925ba8b8bcb18402658 | luzhen (via Sketchfab) | CC BY 4.0 (Attribution 4.0) | Used in `Industry_Water` prefab |
+| `Assets/Art/Models/Industries/Water/Pipes by Quaternius` | "Pipes" | https://poly.pizza/m/GB6AFkoiZb | Quaternius (via Poly Pizza) | — (verify license on Poly Pizza) | Used in `Industry_Water` prefab |
+| `Assets/Art/Models/Industries/Water/Pipe by CreativeTrio` | "Pipe" | https://poly.pizza/m/03iCPYXZpJ | CreativeTrio (via Poly Pizza) | — (verify license on Poly Pizza) | Used in `Industry_Water` prefab |
+| `Assets/Art/Models/Industries/Water/low-poly-watertower` | "Low poly watertower" | https://sketchfab.com/3d-models/low-poly-watertower-a3f0b6d111f54cb8ad9e93d1ac3382e1 | KevSti (via Sketchfab) | CC BY 4.0 (Attribution 4.0) | Used in `Industry_Water` prefab |
+| `Assets/Art/Models/Industries/Water/block` | "Block" | https://sketchfab.com/3d-models/block-167cfcbde3b245aa9c06d94fa1af90d5 | Sunjee (via Sketchfab) | CC BY 4.0 (Attribution 4.0) | Used in `Industry_Water` prefab |
+| `Assets/Art/Models/Industries/Water/water-booster-pump-system-sample` | "Water Booster Pump System Sample" | https://sketchfab.com/3d-models/water-booster-pump-system-sample-b73b6a0ea78d4e75a4021fb781e6dd8a | geppettomaster (via Sketchfab) | CC BY 4.0 (Attribution 4.0) | Used in `Industry_Water` prefab |
 
 ## UI icons
 
