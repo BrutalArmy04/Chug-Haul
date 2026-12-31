@@ -89,7 +89,7 @@ namespace ChugHaul.View
         void Update()
         {
             var keyboard = Keyboard.current;
-            if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
+            if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame && !QuitDialog.TakesEscape)
                 Dismiss();
         }
 

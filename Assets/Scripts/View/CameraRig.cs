@@ -36,7 +36,7 @@ namespace ChugHaul.View
 
         void LateUpdate()
         {
-            ReadInput();
+            if (!QuitDialog.IsOpen) ReadInput();
             ApplySmoothing();
         }
 
