@@ -5,7 +5,8 @@ namespace ChugHaul.Core
     /// <summary>
     /// What a city's factory does: turns one input cargo into one output cargo.
     /// The input is a normal entry in the city's Demands, so deliveries and payment use the
-    /// existing demand and payout code. The speed comes from EconomyConfig.FactoryInterval.
+    /// existing demand and payout code. Once that demand stock is empty, the factory also uses
+    /// input stored in the city's depot, unpaid. The speed comes from EconomyConfig.FactoryInterval.
     /// Immutable.
     /// </summary>
     public sealed class Factory

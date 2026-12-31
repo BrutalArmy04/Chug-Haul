@@ -61,6 +61,12 @@ namespace ChugHaul.Core.Tests
 
         private int InputStored() => config.DemandSlots - demand.FreeSlots(town, wood);
 
+        private void StoreWoodInDepot(int amount)
+        {
+            for (int i = 0; i < amount; i++)
+                Assert.That(depot.Add(town, wood), Is.True);
+        }
+
         // ---------- Factory and Node rules ----------
 
         [Test]
@@ -360,6 +366,94 @@ namespace ChugHaul.Core.Tests
             Assert.That(CountOf(stalled, town), Is.EqualTo(2));
         }
 
+        // ---------- Input stored in the city's depot ----------
+
+        [Test]
+        public void DepotInput_IsUsed_WhenDemandStockIsEmpty()
+        {
+            StoreWoodInDepot(2);
+
+            factories.Tick(2 * config.FactoryInterval);
+
+            Assert.That(depot.Count(town, planks), Is.EqualTo(2));
+            Assert.That(depot.Count(town, wood), Is.EqualTo(0));
+        }
+
+        [Test]
+        public void DemandStock_IsUsedBeforeTheDepot()
+        {
+            DeliverWood(1);
+            StoreWoodInDepot(1);
+
+            factories.Tick(config.FactoryInterval);
+            Assert.That(InputStored(), Is.EqualTo(0));
+            Assert.That(depot.Count(town, wood), Is.EqualTo(1));
+            Assert.That(depot.Count(town, planks), Is.EqualTo(1));
+
+            factories.Tick(config.FactoryInterval);
+            Assert.That(depot.Count(town, wood), Is.EqualTo(0));
+            Assert.That(depot.Count(town, planks), Is.EqualTo(2));
+        }
+
+        [Test]
+        public void TakingDepotInput_RaisesDepotChanged()
+        {
+            StoreWoodInDepot(1);
+            var seen = new List<(CargoType cargo, int count)>();
+            depot.DepotChanged += (n, c, count) => seen.Add((c, count));
+
+            factories.Tick(config.FactoryInterval);
+
+            Assert.That(seen, Is.EqualTo(new[] { (wood, 0), (planks, 1) }));
+        }
+
+        [Test]
+        public void DepotInputOnly_OutputFull_StallsOnce_AndKeepsTheInput()
+        {
+            FillOutputDepot();
+            StoreWoodInDepot(1);
+            var stalled = new List<Node>();
+            factories.FactoryStalled += n => stalled.Add(n);
+
+            for (int i = 0; i < 5; i++)
+                factories.Tick(config.FactoryInterval);
+
+            Assert.That(depot.Count(town, wood), Is.EqualTo(1));
+            Assert.That(depot.Count(town, planks), Is.EqualTo(config.DepotCapacity));
+            Assert.That(CountOf(stalled, town), Is.EqualTo(1));
+        }
+
+        [Test]
+        public void DepotInputRunsOutInABigTick_StallsOnce()
+        {
+            StoreWoodInDepot(1);
+            var stalled = new List<Node>();
+            factories.FactoryStalled += n => stalled.Add(n);
+
+            factories.Tick(3 * config.FactoryInterval);
+
+            Assert.That(depot.Count(town, planks), Is.EqualTo(1));
+            Assert.That(depot.Count(town, wood), Is.EqualTo(0));
+            Assert.That(CountOf(stalled, town), Is.EqualTo(1));
+        }
+
+        [Test]
+        public void InputArrivingInTheDepot_Resumes()
+        {
+            var resumed = new List<Node>();
+            factories.FactoryResumed += n => resumed.Add(n);
+
+            factories.Tick(1f);
+            StoreWoodInDepot(1);
+
+            factories.Tick(config.FactoryInterval - 1f);
+            Assert.That(depot.Count(town, planks), Is.EqualTo(0));
+
+            factories.Tick(1f);
+            Assert.That(depot.Count(town, planks), Is.EqualTo(1));
+            Assert.That(CountOf(resumed, town), Is.EqualTo(1));
+        }
+
         // ---------- Demand does not eat the factory's input ----------
 
         [Test]
@@ -482,6 +576,59 @@ namespace ChugHaul.Core.Tests
 
             Assert.That(eco.Depot.Count(city, p), Is.EqualTo(1));
             Assert.That(eco.Demand.FreeSlots(city, w), Is.EqualTo(new EconomyConfig().DemandSlots));
+        }
+
+        [Test]
+        public void Economy_DepotInput_IsNotPaid()
+        {
+            var state = new GameState(500);
+            var (eco, forest, city, w, p) = BuildChain(state);
+            var cfg = new EconomyConfig();
+            eco.Depot.Add(city, w);
+            int coinsBefore = state.Coins;
+
+            eco.Tick(cfg.FactoryInterval);
+
+            Assert.That(state.Coins, Is.EqualTo(coinsBefore));
+            Assert.That(eco.Depot.Count(city, p), Is.EqualTo(1));
+            Assert.That(eco.Depot.Count(city, w), Is.EqualTo(0));
+            Assert.That(eco.Demand.FreeSlots(city, w), Is.EqualTo(cfg.DemandSlots));
+        }
+
+        [Test]
+        public void Issue27_ExtraLogsInTheDepot_AreAllTurnedIntoLumber()
+        {
+            var state = new GameState(500);
+            var (eco, forest, city, w, p) = BuildChain(state);
+            var cfg = new EconomyConfig();
+            Assert.That(eco.TryBuyLine(1), Is.EqualTo(BuyResult.Ok));
+            Assert.That(eco.TryBuyTrain(1), Is.EqualTo(BuyResult.Ok));
+            for (int i = 0; i < 8; i++)
+                Assert.That(eco.Depot.Add(forest, w), Is.True);
+            var fourLogs = new Cargo(new[] { w, w, w, w });
+
+            Assert.That(eco.TryDispatch(1, city, fourLogs), Is.EqualTo(DispatchResult.Ok));
+            DeliveryResult first = eco.CompleteTrip(1);
+            Assert.That(eco.TryDispatch(1, forest), Is.EqualTo(DispatchResult.Ok));
+            eco.CompleteTrip(1);
+            Assert.That(eco.TryDispatch(1, city, fourLogs), Is.EqualTo(DispatchResult.Ok));
+            DeliveryResult second = eco.CompleteTrip(1);
+
+            Assert.That(first.Wagons.Count(x => x.Outcome == WagonOutcome.Sold), Is.EqualTo(4));
+            Assert.That(second.Wagons.Count(x => x.Outcome == WagonOutcome.Sold), Is.EqualTo(1));
+            Assert.That(second.Wagons.Count(x => x.Outcome == WagonOutcome.StoredInDepot), Is.EqualTo(3));
+            Assert.That(second.Wagons.Where(x => x.StoredInDepot).Sum(x => x.Coins), Is.EqualTo(0));
+            Assert.That(eco.Depot.Count(city, w), Is.EqualTo(3));
+            int coinsBefore = state.Coins;
+            int maintenance = 0;
+            eco.MaintenanceCharged += amount => maintenance += amount;
+
+            eco.Tick(8 * cfg.FactoryInterval);
+
+            Assert.That(eco.Depot.Count(city, p), Is.EqualTo(8));
+            Assert.That(eco.Depot.Count(city, w), Is.EqualTo(0));
+            Assert.That(eco.Demand.FreeSlots(city, w), Is.EqualTo(cfg.DemandSlots));
+            Assert.That(state.Coins, Is.EqualTo(coinsBefore - maintenance));
         }
 
         // ---------- TestMap ----------

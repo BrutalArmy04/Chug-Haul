@@ -96,6 +96,7 @@ namespace ChugHaul.View
             var text = new StringBuilder();
             text.AppendLine(KindText(node));
             AppendProduces(text);
+            AppendUses(text);
             AppendStored(text);
             AppendWants(text);
             body.text = text.ToString().TrimEnd();
@@ -131,6 +132,20 @@ namespace ChugHaul.View
                 if (isStalled) text.Append($"  <color=#{orange}>stalled</color>");
                 text.AppendLine();
             }
+        }
+
+        void AppendUses(StringBuilder text)
+        {
+            if (node.Factory == null) return;
+
+            CargoType input = node.Factory.Input;
+            int bought = config.DemandSlots - economy.Demand.FreeSlots(node, input);
+            int stored = economy.Depot.Count(node, input);
+
+            text.AppendLine().AppendLine("<b>Uses</b>");
+            text.Append($"{input.Name}  {bought + stored}");
+            if (stored > 0) text.Append($"  ({bought} bought + {stored} stored)");
+            text.AppendLine();
         }
 
         // Cargo dropped here that this node doesn't make: unwanted, or delivered when its demand

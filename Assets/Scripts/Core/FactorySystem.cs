@@ -4,8 +4,9 @@ using System.Collections.Generic;
 namespace ChugHaul.Core
 {
     /// <summary>
-    /// A city's factory takes 1 unit from its input demand stock and puts 1 unit of its output
-    /// into the city's depot every FactoryInterval seconds. Taking input frees a demand slot,
+    /// A city's factory takes 1 unit from its input demand stock, or from the input stored in the
+    /// city's depot once that stock is empty, and puts 1 unit of its output into the city's depot
+    /// every FactoryInterval seconds. Taking input from the demand stock frees a demand slot,
     /// so the city buys more raw material. If there is no input, or the output depot is full,
     /// the factory stalls: its timer is reset and does not run, so there is never a burst
     /// afterwards (same rule as industries).
@@ -34,7 +35,7 @@ namespace ChugHaul.Core
         /// <summary>Raised after one unit of output has been stored in the depot.</summary>
         public event Action<Node> FactoryProduced;
 
-        /// <summary>Raised once when a factory stops (no input, or output depot full).</summary>
+        /// <summary>Raised once when a factory stops (no input in its demand stock or depot, or output depot full).</summary>
         public event Action<Node> FactoryStalled;
 
         /// <summary>Raised once when a stalled factory has input and room again.</summary>
@@ -96,7 +97,8 @@ namespace ChugHaul.Core
                         break;
                     }
 
-                    demand.TryConsume(plant.Node, plant.Factory.Input);
+                    if (!demand.TryConsume(plant.Node, plant.Factory.Input))
+                        depot.Take(plant.Node, plant.Factory.Input, 1);
                     depot.Add(plant.Node, plant.Factory.Output);
 
                     plant.Timer -= interval;
@@ -108,7 +110,8 @@ namespace ChugHaul.Core
         private bool CanWork(Plant plant)
         {
             bool hasInput =
-                demand.FreeSlots(plant.Node, plant.Factory.Input) < config.DemandSlots;
+                demand.FreeSlots(plant.Node, plant.Factory.Input) < config.DemandSlots
+                || depot.Count(plant.Node, plant.Factory.Input) > 0;
             bool hasRoom =
                 depot.Count(plant.Node, plant.Factory.Output) < config.DepotCapacity;
 
