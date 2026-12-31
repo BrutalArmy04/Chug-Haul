@@ -474,8 +474,9 @@ namespace ChugHaul.Core.Tests
             DeliveryResult result = eco.CompleteTrip(1);
 
             // The factory pays like any buyer: Wood is worth 6, first slot pays 150%.
-            Assert.That(result.Total, Is.EqualTo(9));
-            Assert.That(state.Coins, Is.EqualTo(coinsBefore + 9));
+            int bonus = eco.Config.FirstDeliveryBonus;
+            Assert.That(result.Total, Is.EqualTo(9 + bonus));
+            Assert.That(state.Coins, Is.EqualTo(coinsBefore + 9 + bonus));
             Assert.That(eco.Demand.FreeSlots(city, w), Is.EqualTo(new EconomyConfig().DemandSlots - 1));
 
             eco.Tick(new EconomyConfig().FactoryInterval);

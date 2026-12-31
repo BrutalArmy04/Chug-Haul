@@ -13,6 +13,12 @@ namespace ChugHaul.View
 
         void Awake() { rest = transform.position; }
 
+        public void MoveTo(Vector3 position)
+        {
+            rest = position;
+            transform.position = position;
+        }
+
         void Update()
         {
             transform.position = rest + Vector3.up * (Mathf.Sin(Time.time * speed) * height);

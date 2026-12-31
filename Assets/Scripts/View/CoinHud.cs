@@ -233,11 +233,14 @@ namespace ChugHaul.View
             SpawnWorldPopup(anchor, DeliveryText(result), result.Total > 0 ? gainColor : unpaidColor);
         }
 
-        // "+34  3× Food", then a line each for unpaid wagons: "1× Grain → depot", "1× Ore lost".
+        // "+34  3× Food", then "First delivery +10" if there is one, then a line each for
+        // unpaid wagons: "1× Grain → depot", "1× Ore lost".
         static string DeliveryText(DeliveryResult result)
         {
             string sold = Wagons(result, WagonOutcome.Sold);
             string text = $"+{result.Total}  " + (result.Wagons.Count == 0 ? "(empty)" : sold);
+
+            if (result.FirstDeliveryBonus > 0) text += $"\nFirst delivery +{result.FirstDeliveryBonus}";
 
             string stored = Wagons(result, WagonOutcome.StoredInDepot);
             if (stored.Length > 0) text += $"\n{stored} → depot";

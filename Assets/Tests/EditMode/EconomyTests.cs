@@ -668,6 +668,7 @@ namespace ChugHaul.Core.Tests
         private static void AssertSameDelivery(DeliveryResult expected, DeliveryResult actual)
         {
             Assert.That(actual.Total, Is.EqualTo(expected.Total));
+            Assert.That(actual.FirstDeliveryBonus, Is.EqualTo(expected.FirstDeliveryBonus));
             Assert.That(actual.Wagons.Count, Is.EqualTo(expected.Wagons.Count));
 
             for (int i = 0; i < expected.Wagons.Count; i++)
@@ -699,8 +700,8 @@ namespace ChugHaul.Core.Tests
             Assert.That(result.Wagons[1].FreeSlotsBefore, Is.EqualTo(4));
             Assert.That(result.Wagons[2].FreeSlotsBefore, Is.EqualTo(3));
             Assert.That(result.Wagons[0].Outcome, Is.EqualTo(WagonOutcome.Sold));
-            Assert.That(result.Total, Is.EqualTo(37));
-            Assert.That(s.State.Coins, Is.EqualTo(coinsBefore + 37));
+            Assert.That(result.Total, Is.EqualTo(37 + s.Config.FirstDeliveryBonus));
+            Assert.That(s.State.Coins, Is.EqualTo(coinsBefore + 37 + s.Config.FirstDeliveryBonus));
             Assert.That(s.Eco.Demand.FreeSlots(s.Town, s.Food), Is.EqualTo(2));
         }
 
@@ -795,7 +796,7 @@ namespace ChugHaul.Core.Tests
             Assert.That(result.Wagons[4].Coins, Is.EqualTo(5));
             Assert.That(result.Wagons[5].Outcome, Is.EqualTo(WagonOutcome.StoredInDepot));
             Assert.That(result.Wagons[5].Coins, Is.EqualTo(0));
-            Assert.That(result.Total, Is.EqualTo(50));
+            Assert.That(result.Total, Is.EqualTo(50 + s.Config.FirstDeliveryBonus));
             Assert.That(s.Eco.Demand.FreeSlots(s.Town, s.Food), Is.EqualTo(0));
             Assert.That(s.Eco.Depot.Count(s.Town, s.Food), Is.EqualTo(1));
         }
@@ -902,7 +903,7 @@ namespace ChugHaul.Core.Tests
             DeliveryResult real = s.Eco.CompleteTrip(1);
 
             AssertSameDelivery(preview, real);
-            Assert.That(real.Total, Is.EqualTo(27)); // food 15 + 12, ore unpaid
+            Assert.That(real.Total, Is.EqualTo(27 + s.Config.FirstDeliveryBonus)); // food 15 + 12, ore unpaid
         }
 
         [Test]

@@ -6,7 +6,8 @@ namespace ChugHaul.Core
     /// <summary>
     /// Cities want certain cargo. Each (city, cargo) has a stock with DemandSlots places.
     /// A free slot pays well; a full stock accepts nothing. Stocks drain over time,
-    /// one unit per CityConsumeInterval, so demand comes back.
+    /// one unit per the city's consume interval (CityConsumeInterval unless SetConsumeInterval
+    /// changed it), so demand comes back.
     /// Passengers have no stock (they are paid at their destination).
     /// </summary>
     public class DemandSystem
@@ -29,6 +30,9 @@ namespace ChugHaul.Core
         private readonly Dictionary<(int nodeId, int cargoId), Stock> stocksByKey =
             new Dictionary<(int nodeId, int cargoId), Stock>();
         private readonly List<Stock> stocks = new List<Stock>();
+        private readonly Dictionary<int, List<CargoType>> wantedByNode =
+            new Dictionary<int, List<CargoType>>();
+        private readonly Dictionary<int, float> intervalByNode = new Dictionary<int, float>();
 
         /// <summary>Raised on every change: (node, cargo, free slots after the change).</summary>
         public event Action<Node, CargoType, int> DemandChanged;
@@ -60,11 +64,60 @@ namespace ChugHaul.Core
                 {
                     if (cargo.IsPassengers) continue;
 
-                    var stock = new Stock(node, cargo);
-                    stocksByKey.Add((node.Id, cargo.Id), stock);
-                    stocks.Add(stock);
+                    CreateStock(node, cargo);
                 }
             }
+        }
+
+        public IReadOnlyList<CargoType> WantedBy(Node node)
+        {
+            if (node != null && wantedByNode.TryGetValue(node.Id, out List<CargoType> wanted))
+                return wanted.AsReadOnly();
+            return Array.Empty<CargoType>();
+        }
+
+        public bool AddDemand(Node node, CargoType cargo)
+        {
+            if (node == null) throw new ArgumentNullException(nameof(node));
+            if (cargo == null) throw new ArgumentNullException(nameof(cargo));
+            if (cargo.IsPassengers)
+                throw new ArgumentException("Passengers have no demand stock.", nameof(cargo));
+            if (node.Kind != NodeKind.City)
+                throw new ArgumentException($"Node {node.Id}: only a city can want cargo.", nameof(node));
+            foreach (CargoType made in node.Produces)
+            {
+                if (made.Id == cargo.Id)
+                    throw new ArgumentException(
+                        $"Node {node.Id} cannot demand cargo {cargo.Id} because it produces it.",
+                        nameof(cargo));
+            }
+            if (node.Factory != null && node.Factory.Output.Id == cargo.Id)
+                throw new ArgumentException(
+                    $"Node {node.Id} cannot demand cargo {cargo.Id} because its factory makes it.",
+                    nameof(cargo));
+
+            if (FindStock(node, cargo) != null) return false;
+
+            CreateStock(node, cargo);
+            DemandChanged?.Invoke(node, cargo, config.DemandSlots);
+            return true;
+        }
+
+        public void SetConsumeInterval(Node node, float seconds)
+        {
+            if (node == null) throw new ArgumentNullException(nameof(node));
+            if (seconds <= 0f) throw new ArgumentOutOfRangeException(nameof(seconds));
+
+            intervalByNode[node.Id] = seconds;
+        }
+
+        public float ConsumeInterval(Node node)
+        {
+            if (node == null) throw new ArgumentNullException(nameof(node));
+
+            return intervalByNode.TryGetValue(node.Id, out float seconds)
+                ? seconds
+                : config.CityConsumeInterval;
         }
 
         /// <summary>True if the node has a demand stock for this cargo (never for passengers).</summary>
@@ -133,13 +186,12 @@ namespace ChugHaul.Core
             if (dt < 0f) throw new ArgumentOutOfRangeException(nameof(dt));
             if (dt == 0f) return;
 
-            float interval = config.CityConsumeInterval;
-
             foreach (Stock stock in stocks)
             {
                 if (stock.Stored == 0) continue;
                 if (IsFactoryInputOf(stock)) continue;
 
+                float interval = ConsumeInterval(stock.Node);
                 stock.Timer += dt;
 
                 while (stock.Timer >= interval && stock.Stored > 0)
@@ -164,6 +216,20 @@ namespace ChugHaul.Core
             if (factory != null && factory.Input.Id == stock.Cargo.Id) return true;
 
             return IsFactoryInput != null && IsFactoryInput(stock.Node, stock.Cargo);
+        }
+
+        private void CreateStock(Node node, CargoType cargo)
+        {
+            var stock = new Stock(node, cargo);
+            stocksByKey.Add((node.Id, cargo.Id), stock);
+            stocks.Add(stock);
+
+            if (!wantedByNode.TryGetValue(node.Id, out List<CargoType> wanted))
+            {
+                wanted = new List<CargoType>();
+                wantedByNode.Add(node.Id, wanted);
+            }
+            wanted.Add(cargo);
         }
 
         private Stock FindStock(Node node, CargoType cargo)

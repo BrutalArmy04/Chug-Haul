@@ -15,6 +15,7 @@ namespace ChugHaul.View
 
         public void SetHovered(bool value) { hovered = value; Refresh(); }
         public void SetSelected(bool value) { selected = value; Refresh(); }
+        public void RefreshTint() => Refresh();
 
         void Refresh()
         {

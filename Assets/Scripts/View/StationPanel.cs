@@ -313,6 +313,8 @@ namespace ChugHaul.View
 
             string stock = offer.Count == 0 ? "Nothing in stock here. " : "";
             string money = preview != null ? $"Earns +{preview.Total}" : "Pick a destination";
+            if (preview != null && preview.FirstDeliveryBonus > 0)
+                money += $" (first delivery +{preview.FirstDeliveryBonus})";
             // Mass from Core: heavier trains climb hills more slowly.
             summaryText.text = $"{stock}{load.Count} / {train.Capacity} wagons   Mass {train.MassWith(load)}   {money}";
 

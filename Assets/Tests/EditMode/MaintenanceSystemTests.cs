@@ -28,7 +28,8 @@ namespace ChugHaul.Core.Tests
                 TrainMaintenance = 5,
                 LineMaintenancePerUnit = 1f,
                 RepossessAfterMonths = 3,
-                RepossessRefund = 0.5f
+                RepossessRefund = 0.5f,
+                FirstDeliveryBonus = 0
             };
 
             food = new CargoCatalog(config.Cargos).GetByName("Food");
